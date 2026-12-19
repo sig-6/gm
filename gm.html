@@ -8,12 +8,14 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       min-height: 100vh;
       font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 40%, #ff9a9e 100%);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255, 214, 102, 0.45), transparent 45%),
+        linear-gradient(135deg, #162238 0%, #2d3b55 45%, #8a5a36 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -23,135 +25,180 @@
 
     .card {
       width: 100%;
-      max-width: 420px;
-      background: white;
+      max-width: 440px;
+      background: #fffdf9;
       border-radius: 28px;
       overflow: hidden;
-      box-shadow: 0 25px 50px rgba(0,0,0,0.18);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 224, 163, 0.65);
       position: relative;
     }
 
-    /* Top Image Section */
+    /* Top Sunrise Banner inspired by reference image */
     .top-section {
-      height: 220px;
-      background: linear-gradient(to bottom, #87CEEB 0%, #FFD93D 50%, #FF8C42 100%);
+      height: 245px;
       position: relative;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
       overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 62%, rgba(255, 232, 145, 0.95) 0%, rgba(255, 166, 61, 0.65) 26%, transparent 56%),
+        linear-gradient(180deg, #2b7bc0 0%, #68b5e8 42%, #f7be68 78%, #8f5c34 100%);
     }
 
     .top-section::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200"><circle cx="320" cy="60" r="40" fill="%23FFD700" opacity="0.9"/><circle cx="320" cy="60" r="55" fill="%23FFD700" opacity="0.2"/></svg>');
-      background-size: cover;
+      background:
+        radial-gradient(ellipse at 25% 105%, #3d2c1e 0%, #5e442c 38%, transparent 65%),
+        radial-gradient(ellipse at 85% 108%, #2e241b 0%, #6e4f2d 42%, transparent 68%);
+      z-index: 1;
     }
 
-    .sun-rays {
+    .sun-disc {
       position: absolute;
-      top: 20px;
-      right: 40px;
-      font-size: 28px;
-      color: #FFD700;
-      text-shadow: 0 0 15px #FFD700;
+      right: 54px;
+      bottom: 62px;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffbe0 0%, #ffd54f 58%, rgba(255, 179, 0, 0) 75%);
+      box-shadow: 0 0 38px 14px rgba(255, 213, 79, 0.55);
+      z-index: 1;
+    }
+
+    .top-overlay {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 20px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.05) 55%, rgba(20, 14, 8, 0.35) 100%);
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #16324f;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.88);
+      padding: 5px 11px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     }
 
     .greeting-text {
-      position: absolute;
-      top: 30px;
-      left: 0;
-      right: 0;
       text-align: center;
-      z-index: 2;
+      margin-bottom: 6px;
     }
 
     .greeting-text h1 {
       font-family: 'Dancing Script', cursive;
-      font-size: 48px;
-      color: #1a5276;
-      line-height: 1;
-      text-shadow: 2px 2px 0 #fff;
+      font-size: 52px;
+      line-height: 0.96;
+      color: #133b5c;
+      text-shadow: 0 3px 0 #ffffff, 0 8px 20px rgba(0, 0, 0, 0.22);
     }
 
     .greeting-text h1 span {
-      color: #27ae60;
+      color: #1f8a4c;
       display: block;
-      font-size: 52px;
+      font-size: 56px;
     }
 
     .friends {
-      font-size: 22px;
-      color: #2980b9;
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #143654;
+      font-size: 14px;
+      font-weight: 700;
+      border-bottom: 3px solid #f5b700;
+    }
+
+    .vibe-strip {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
       font-weight: 600;
-      margin-top: 4px;
+      color: #fff8e7;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
     }
 
     /* Bottom Content */
     .content {
-      padding: 28px 24px 24px;
+      padding: 24px 22px 22px;
       text-align: center;
-      background: #fff;
+      background: #fffdf9;
     }
 
     .date {
-      font-size: 13px;
-      color: #e67e22;
-      font-weight: 600;
-      margin-bottom: 18px;
-      letter-spacing: 0.5px;
+      font-size: 12.5px;
+      color: #c86d19;
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: 0.4px;
     }
 
     .quote-box {
-      background: linear-gradient(135deg, #fff8e7, #fff3e0);
+      background: linear-gradient(135deg, #fff9ec, #ffefd6);
       border-radius: 18px;
-      padding: 20px 18px;
-      margin-bottom: 20px;
-      border: 1px solid #ffe0b2;
+      padding: 20px 16px;
+      margin-bottom: 18px;
+      border: 1px solid #f6d59e;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
     .quote {
       font-size: 16px;
-      color: #2c3e50;
-      font-weight: 600;
+      color: #1d2d44;
+      font-weight: 700;
       line-height: 1.5;
       margin-bottom: 6px;
     }
 
     .quote2 {
-      font-size: 15px;
-      color: #5d6d7e;
+      font-size: 14px;
+      color: #4a5c73;
       line-height: 1.5;
     }
 
     .signature {
-      margin: 18px 0 22px;
+      margin: 12px 0 20px;
     }
 
     .from {
-      font-size: 12px;
-      color: #7f8c8d;
+      font-size: 11.5px;
+      color: #7a869a;
     }
 
     .founder {
       font-size: 15px;
-      font-weight: 700;
-      color: #27ae60;
-      margin-top: 3px;
+      font-weight: 800;
+      color: #1f8a4c;
+      margin-top: 2px;
     }
 
     .role {
       font-size: 12px;
-      color: #2980b9;
+      color: #1b5e96;
+      font-weight: 600;
       margin-top: 2px;
     }
 
     /* Buttons */
     .actions {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       justify-content: center;
     }
 
@@ -161,18 +208,19 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 10px;
+      padding: 13px 12px;
       border-radius: 14px;
       font-weight: 700;
       font-size: 13px;
       border: none;
       cursor: pointer;
-      transition: 0.25s;
+      transition: 0.22s ease;
     }
 
     .btn-whatsapp {
       background: #25D366;
-      color: white;
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(37, 211, 102, 0.28);
     }
 
     .btn-whatsapp:hover {
@@ -181,42 +229,56 @@
     }
 
     .btn-download {
-      background: linear-gradient(135deg, #f39c12, #e67e22);
-      color: white;
+      background: linear-gradient(135deg, #f5b700, #e67e22);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(230, 126, 34, 0.28);
     }
 
     .btn-download:hover {
       transform: translateY(-2px);
-      filter: brightness(1.05);
+      filter: brightness(1.04);
     }
 
     .footer-note {
       text-align: center;
-      margin-top: 18px;
+      margin-top: 16px;
       font-size: 12px;
-      color: #fff;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      color: #fff5e1;
+      letter-spacing: 0.4px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
     }
 
     @media (max-width: 400px) {
-      .greeting-text h1 { font-size: 40px; }
-      .greeting-text h1 span { font-size: 44px; }
+      .top-section { height: 225px; }
+      .greeting-text h1 { font-size: 44px; }
+      .greeting-text h1 span { font-size: 48px; }
     }
   </style>
 </head>
 <body>
 
   <div class="card" id="quoteCard">
-    <!-- Top colorful section -->
     <div class="top-section">
-      <div class="sun-rays">☀️</div>
-      <div class="greeting-text">
-        <h1>Good <span>Morning</span></h1>
-        <div class="friends">Friends 😊</div>
+      <div class="sun-disc" aria-hidden="true"></div>
+      <div class="top-overlay">
+        <div class="badge-row">
+          <span class="pill">☀️ New Day</span>
+          <span class="pill">SIGMA SIX</span>
+        </div>
+
+        <div class="greeting-text">
+          <h1>Good <span>Morning</span></h1>
+          <div class="friends">Friends 😊</div>
+        </div>
+
+        <div class="vibe-strip">
+          <span>Positive thoughts</span>
+          <span>Good vibes</span>
+          <span>Big opportunities</span>
+        </div>
       </div>
     </div>
 
-    <!-- Content -->
     <div class="content">
       <div class="date" id="todayDate">Loading date...</div>
 
@@ -227,17 +289,13 @@
 
       <div class="signature">
         <div class="from">With best wishes</div>
-        <div class="founder">Founder & CEO</div>
+        <div class="founder">Founder &amp; CEO</div>
         <div class="role">Global Business • SIGMA SIX</div>
       </div>
 
       <div class="actions">
-        <button class="btn btn-whatsapp" onclick="shareOnWhatsApp()">
-          📱 WhatsApp
-        </button>
-        <button class="btn btn-download" onclick="downloadQuote()">
-          ⬇️ Download
-        </button>
+        <button class="btn btn-whatsapp" onclick="shareOnWhatsApp()">📱 WhatsApp</button>
+        <button class="btn btn-download" onclick="downloadQuote()">⬇️ Download</button>
       </div>
     </div>
   </div>
@@ -286,7 +344,7 @@
     document.getElementById('line2').textContent = q.line2;
 
     function shareOnWhatsApp() {
-      const text = `☀️ *Good Morning Friends!* 
+      const text = `☀️ *Good Morning Friends!*
 
 📅 ${dateStr}
 
@@ -297,7 +355,7 @@ ${q.line2}"
 Global Business • SIGMA SIX
 
 Dream Big • Think Big • Grow Together 🌟`;
-      
+
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
     }
 
@@ -308,7 +366,7 @@ Dream Big • Think Big • Grow Together 🌟`;
 
       html2canvas(card, {
         scale: 2,
-        backgroundColor: '#ffffff',
+        backgroundColor: '#fffdf9',
         useCORS: true
       }).then(canvas => {
         actions.style.display = 'flex';
