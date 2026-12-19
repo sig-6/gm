@@ -1,371 +1,213 @@
 <!doctype html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SIGMA SIX • Good Morning</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <title>SIGMA SIX • सुप्रभात</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
   <style>
-    :root {
-      --primary: #27ae60;
-      --secondary: #2980b9;
-      --accent: #f39c12;
-      --bg1: #87CEEB;
-      --bg2: #FFD93D;
-      --bg3: #FF8C42;
-    }
-
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       min-height: 100vh;
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #e0f7fa, #fff3e0, #fce4ec);
+      font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+      background: #1a0f0a;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      transition: background 0.4s ease;
-    }
-
-    /* Theme Colors */
-    body.theme-blue {
-      --primary: #2980b9;
-      --secondary: #8e44ad;
-      --accent: #3498db;
-      --bg1: #74b9ff;
-      --bg2: #a29bfe;
-      --bg3: #81ecec;
-    }
-
-    body.theme-purple {
-      --primary: #8e44ad;
-      --secondary: #9b59b6;
-      --accent: #e056fd;
-      --bg1: #a29bfe;
-      --bg2: #fd79a8;
-      --bg3: #6c5ce7;
-    }
-
-    body.theme-green {
-      --primary: #27ae60;
-      --secondary: #16a085;
-      --accent: #f1c40f;
-      --bg1: #55efc4;
-      --bg2: #ffeaa7;
-      --bg3: #00b894;
     }
 
     .card {
       width: 100%;
-      max-width: 480px;
-      background: white;
-      border-radius: 24px;
+      max-width: 420px;
+      border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.6);
       position: relative;
+      background: linear-gradient(to bottom, #3d1f0f 0%, #1a0a05 100%);
     }
 
-    /* Top Banner */
-    .top-banner {
-      background: linear-gradient(to right, var(--bg1), var(--bg2), var(--bg3));
-      padding: 16px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: white;
-      padding: 6px 14px;
-      border-radius: 30px;
-      font-weight: 700;
-      font-size: 14px;
-      color: #2c3e50;
-    }
-
-    .logo-icon {
-      width: 26px;
-      height: 26px;
-      background: linear-gradient(135deg, #9b59b6, #8e44ad);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    .logo small {
-      display: block;
-      font-size: 9px;
-      font-weight: 500;
-      color: #7f8c8d;
-    }
-
-    /* Main Visual */
-    .visual {
-      height: 260px;
-      background: linear-gradient(to bottom, #87CEEB 0%, #FFD93D 55%, #FF8C42 100%);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .sun {
+    /* Background Effect */
+    .bg-effect {
       position: absolute;
-      top: 30px;
-      right: 50px;
-      width: 70px;
-      height: 70px;
-      background: #FFD700;
-      border-radius: 50%;
-      box-shadow: 0 0 40px #FFD700;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 75% 25%, rgba(255, 180, 50, 0.35) 0%, transparent 50%),
+        radial-gradient(circle at 30% 80%, rgba(255, 100, 30, 0.15) 0%, transparent 40%);
+      z-index: 1;
     }
 
-    .greeting {
-      text-align: center;
-      z-index: 2;
-      margin-top: -20px;
-    }
-
-    .greeting h1 {
-      font-family: 'Dancing Script', cursive;
-      font-size: 52px;
-      color: #1a5276;
-      line-height: 1;
-      text-shadow: 2px 2px 0 rgba(255,255,255,0.6);
-    }
-
-    .greeting h1 span {
-      color: var(--primary);
-      display: block;
-      font-size: 56px;
-    }
-
-    .friends {
-      font-size: 22px;
-      color: var(--secondary);
-      font-weight: 600;
-      margin-top: 4px;
-    }
-
-    .side-quote {
-      position: absolute;
-      top: 40px;
-      right: 20px;
-      max-width: 140px;
-      font-size: 12px;
-      color: #2c3e50;
-      font-style: italic;
-      text-align: right;
-      line-height: 1.4;
-      z-index: 2;
-    }
-
-    /* Content Area */
     .content {
-      padding: 22px 20px 18px;
+      position: relative;
+      z-index: 2;
+      padding: 40px 28px 30px;
       text-align: center;
+      color: white;
     }
 
-    .date-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #fff8e7;
-      border: 1px solid #ffe0b2;
-      padding: 8px 16px;
-      border-radius: 30px;
-      font-size: 13px;
-      font-weight: 600;
-      color: #e67e22;
-      margin-bottom: 16px;
-    }
-
-    .quote-box {
-      background: linear-gradient(135deg, #fff8e7, #fff3e0);
+    /* Suprabhat Box */
+    .suprabhat-box {
+      display: inline-block;
+      background: white;
+      color: #3d2b1f;
+      padding: 12px 28px 10px;
       border-radius: 16px;
-      padding: 18px 16px;
-      margin-bottom: 16px;
-      border: 1px solid #ffe0b2;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
     }
 
-    .quote {
-      font-size: 16px;
-      font-weight: 600;
-      color: #2c3e50;
-      line-height: 1.5;
+    .suprabhat-box h1 {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.1;
       margin-bottom: 4px;
     }
 
-    .quote2 {
-      font-size: 14.5px;
-      color: #5d6d7e;
+    .suprabhat-box p {
+      font-size: 13px;
+      font-weight: 500;
+      color: #5d4037;
     }
 
-    .signature {
-      margin-top: 12px;
+    /* Date */
+    .date {
+      font-size: 13px;
+      color: #ffcc80;
+      margin-bottom: 22px;
+      letter-spacing: 0.5px;
     }
 
-    .from {
-      font-size: 12px;
-      color: #7f8c8d;
+    /* Main Quote */
+    .quote-box {
+      margin-bottom: 30px;
     }
 
-    .founder {
-      font-size: 14px;
+    .quote {
+      font-size: 22px;
       font-weight: 700;
-      color: var(--primary);
-      margin-top: 2px;
+      line-height: 1.55;
+      color: #ffeb3b;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.4);
     }
 
-    .role {
+    .quote span {
+      color: #ffffff;
+    }
+
+    /* Branding */
+    .branding {
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+      padding: 14px 0;
+      margin-top: 10px;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #ffcc80;
+    }
+
+    .brand-role {
       font-size: 12px;
-      color: var(--secondary);
+      color: #ffab40;
+      margin-top: 3px;
     }
 
-    /* Buttons OUTSIDE the card */
+    /* Buttons Outside */
     .actions {
       display: flex;
       gap: 14px;
-      margin-top: 22px;
+      margin-top: 24px;
       width: 100%;
-      max-width: 480px;
+      max-width: 420px;
     }
 
     .btn {
       flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 14px;
-      border-radius: 16px;
+      padding: 15px;
+      border-radius: 14px;
       font-weight: 700;
       font-size: 14px;
       border: none;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       transition: 0.25s;
       color: white;
     }
 
     .btn-whatsapp {
       background: linear-gradient(135deg, #25D366, #128C7E);
-      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
     }
 
     .btn-whatsapp:hover {
       transform: translateY(-3px);
-      box-shadow: 0 12px 25px rgba(37, 211, 102, 0.4);
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.45);
     }
 
     .btn-download {
-      background: linear-gradient(135deg, #3498db, #2980b9);
-      box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+      background: linear-gradient(135deg, #ff9800, #f57c00);
+      box-shadow: 0 8px 20px rgba(255, 152, 0, 0.35);
     }
 
     .btn-download:hover {
       transform: translateY(-3px);
-      box-shadow: 0 12px 25px rgba(52, 152, 219, 0.4);
+      box-shadow: 0 12px 28px rgba(255, 152, 0, 0.45);
     }
-
-    /* Theme Switcher */
-    .theme-switcher {
-      display: flex;
-      gap: 10px;
-      margin-top: 20px;
-      justify-content: center;
-    }
-
-    .theme-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      border: 3px solid white;
-      cursor: pointer;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
-      transition: 0.2s;
-    }
-
-    .theme-btn:hover { transform: scale(1.15); }
-
-    .theme-default { background: linear-gradient(135deg, #27ae60, #f39c12); }
-    .theme-blue { background: linear-gradient(135deg, #3498db, #9b59b6); }
-    .theme-purple { background: linear-gradient(135deg, #8e44ad, #e056fd); }
-    .theme-green { background: linear-gradient(135deg, #00b894, #55efc4); }
 
     .footer {
-      margin-top: 16px;
+      margin-top: 20px;
       font-size: 12px;
-      color: #7f8c8d;
+      color: #a1887f;
       text-align: center;
     }
 
-    @media (max-width: 420px) {
-      .greeting h1 { font-size: 42px; }
-      .greeting h1 span { font-size: 46px; }
-      .side-quote { display: none; }
+    @media (max-width: 400px) {
+      .quote { font-size: 19px; }
+      .suprabhat-box h1 { font-size: 30px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Main Card -->
   <div class="card" id="quoteCard">
-    <!-- Top Logo Banner -->
-    <div class="top-banner">
-      <div class="logo">
-        <div class="logo-icon">S</div>
-        <div>
-          SIGMA SIX
-          <small>Utility Token • Community Power</small>
+    <div class="bg-effect"></div>
+
+    <div class="content">
+      <!-- सुप्रभात Box -->
+      <div class="suprabhat-box">
+        <h1>सुप्रभात</h1>
+        <p>आपका दिन मधुर और मंगलमय हो।</p>
+      </div>
+
+      <!-- Date -->
+      <div class="date" id="todayDate">Loading...</div>
+
+      <!-- Daily Quote -->
+      <div class="quote-box">
+        <div class="quote" id="dailyQuote">
+          Loading quote...
         </div>
       </div>
-    </div>
 
-    <!-- Visual Section -->
-    <div class="visual">
-      <div class="sun"></div>
-      <div class="side-quote">
-        “May your day be filled with positive thoughts, good vibes and big opportunities.”
-      </div>
-      <div class="greeting">
-        <h1>Good <span>Morning</span></h1>
-        <div class="friends">Friends 😊</div>
-      </div>
-    </div>
-
-    <!-- Content -->
-    <div class="content">
-      <div class="date-box">
-        📅 <span id="todayDate">Loading...</span>
-      </div>
-
-      <div class="quote-box">
-        <div class="quote" id="line1">Loading quote...</div>
-        <div class="quote2" id="line2"></div>
-      </div>
-
-      <div class="signature">
-        <div class="from">From :</div>
-        <div class="founder">Sigma Six Founder & CEO</div>
-        <div class="role">Together for a Better Tomorrow</div>
+      <!-- Branding (No Photo / No Personal Name) -->
+      <div class="branding">
+        <div class="brand-name">SIGMA SIX</div>
+        <div class="brand-role">Founder & CEO • Global Business</div>
       </div>
     </div>
   </div>
 
-  <!-- Buttons OUTSIDE the card -->
+  <!-- Buttons Outside the Card -->
   <div class="actions">
     <button class="btn btn-whatsapp" onclick="shareOnWhatsApp()">
       📱 Share
@@ -375,91 +217,73 @@
     </button>
   </div>
 
-  <!-- Theme Color Changer -->
-  <div class="theme-switcher">
-    <div class="theme-btn theme-default" onclick="setTheme('default')" title="Default"></div>
-    <div class="theme-btn theme-blue" onclick="setTheme('blue')" title="Blue"></div>
-    <div class="theme-btn theme-purple" onclick="setTheme('purple')" title="Purple"></div>
-    <div class="theme-btn theme-green" onclick="setTheme('green')" title="Green"></div>
-  </div>
-
-  <div class="footer">SIGMA SIX • Dream Big • Think Big • Grow Together</div>
+  <div class="footer">Dream Big • Think Big • Grow Together</div>
 
   <script>
-    // Daily Quotes
+    // Daily Hindi + English Motivational Quotes
     const quotes = [
-      { line1: "New Day, New Opportunities,", line2: "New Success ☀️" },
-      { line1: "Aaj ka din naya mauka hai.", line2: "Naye decisions se naya future banta hai." },
-      { line1: "Money grows when knowledge grows.", line2: "Pehle seekho, phir kamao." },
-      { line1: "Consistency beats talent.", line2: "Roz thoda sa kaam badi success laata hai." },
-      { line1: "Your network is your net worth.", line2: "Relationships se hi empires bante hain." },
-      { line1: "Discipline se freedom milti hai.", line2: "Aaj ki mehnat kal ki azaadi hai." },
-      { line1: "Focus on value, not just money.", line2: "Value create karoge to paise khud aayenge." },
-      { line1: "Har subah ek naya chance hai.", line2: "Ise waste mat karo." },
-      { line1: "Small daily improvements", line2: "lead to stunning long-term results." },
-      { line1: "Dream big, start small,", line2: "lekin start zaroor karo aaj." },
-      { line1: "Financial freedom tab aati hai", line2: "jab aapke paise aapke liye kaam karte hain." },
-      { line1: "Aaj ki mehnat", line2: "kal ki lifestyle decide karti hai." },
-      { line1: "Learn. Earn. Invest. Repeat.", line2: "Yahi real wealth formula hai." },
-      { line1: "Build assets, not just income.", line2: "Income temporary, assets permanent hote hain." },
-      { line1: "Roz 1% better bano.", line2: "1 saal mein aap unrecognizable ho jaoge." },
-      { line1: "Hustle in silence,", line2: "let your success make the noise." },
-      { line1: "Don't chase money.", line2: "Chase excellence, money will follow." },
-      { line1: "Roz seekho, roz grow karo.", line2: "Yahi real compound interest hai." },
-      { line1: "Aaj ka best version bano.", line2: "Kal usse bhi better banoge." },
-      { line1: "May your day be filled with", line2: "positive thoughts & big opportunities." }
+      `"विश्वास" वो ताकत है<br>जो अंधकारमय जीवन को प्रकाशमय कर सकता है`,
+      `आज का दिन नया मौका है।<br>नए निर्णय से नया भविष्य बनता है।`,
+      `मेहनत कभी व्यर्थ नहीं जाती।<br>सही समय पर फल जरूर देती है।`,
+      `सपने वो नहीं जो हम सोते समय देखते हैं,<br>सपने वो हैं जो हमें सोने नहीं देते।`,
+      `छोटी-छोटी रोज की तरक्की<br>बड़ी सफलता का रास्ता बनाती है।`,
+      `हिम्मत रखो, मेहनत करो।<br>सफलता आपके कदम चूमेगी।`,
+      `जो आज मुश्किल लग रहा है,<br>कल वही आपकी ताकत बनेगा।`,
+      `Positive सोच ही<br>जिंदगी को आसान बनाती है।`,
+      `अपने लक्ष्य पर इतना focus करो<br>कि distractions अपने-आप दूर हो जाएं।`,
+      `सफल लोग शिकायत नहीं करते,<br>वे समाधान ढूंढते हैं।`,
+      `Discipline ही असली आज़ादी है।<br>आज की मेहनत कल की आज़ादी है।`,
+      `नेटवर्क ही नेट वर्थ है।<br>रिश्ते ही साम्राज्य बनाते हैं।`,
+      `पैसे के पीछे मत भागो,<br>Value create करो, पैसे खुद आएंगे।`,
+      `हर सुबह एक नया मौका है।<br>इसे बर्बाद मत करो।`,
+      `छोटे-छोटे रोज के सुधार<br>लंबे समय में कमाल के नतीजे लाते हैं।`,
+      `बड़ा सपना देखो, छोटा शुरू करो,<br>लेकिन आज ही शुरू करो।`,
+      `Financial Freedom तब मिलती है<br>जब आपके पैसे आपके लिए काम करें।`,
+      `आज की मेहनत<br>कल की लाइफस्टाइल तय करती है।`,
+      `सीखो। कमाओ। निवेश करो। दोहराओ।<br>यही असली धन का फॉर्मूला है।`,
+      `रोज 1% बेहतर बनो।<br>एक साल में आप पहचान से बाहर हो जाओगे।`
     ];
 
     // Date
     const today = new Date();
-    const options = { year: 'numeric', month: 'long', day: 'numeric' };
-    const dateStr = today.toLocaleDateString('en-US', options);
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    const dateStr = today.toLocaleDateString('hi-IN', options);
     document.getElementById('todayDate').textContent = dateStr;
 
     // Daily Quote
     const start = new Date(today.getFullYear(), 0, 0);
     const dayOfYear = Math.floor((today - start) / 86400000);
-    const q = quotes[dayOfYear % quotes.length];
-
-    document.getElementById('line1').textContent = q.line1;
-    document.getElementById('line2').textContent = q.line2;
-
-    // Theme Changer
-    function setTheme(theme) {
-      document.body.className = '';
-      if (theme !== 'default') {
-        document.body.classList.add('theme-' + theme);
-      }
-    }
+    const selectedQuote = quotes[dayOfYear % quotes.length];
+    document.getElementById('dailyQuote').innerHTML = selectedQuote;
 
     // WhatsApp Share
     function shareOnWhatsApp() {
-      const text = `☀️ *Good Morning Friends!* 
+      const plainQuote = selectedQuote.replace(/<br>/g, '\n');
+      const text = `🌅 *सुप्रभात*
 
 📅 ${dateStr}
 
-"${q.line1}
-${q.line2}"
+${plainQuote}
 
-— Sigma Six Founder & CEO
-Together for a Better Tomorrow
+— SIGMA SIX
+Founder & CEO • Global Business
 
-SIGMA SIX • Dream Big • Think Big • Grow Together`;
+Dream Big • Think Big • Grow Together`;
       
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
     }
 
-    // Download
+    // Download as Image
     function downloadQuote() {
       const card = document.getElementById('quoteCard');
       
       html2canvas(card, {
         scale: 2,
-        backgroundColor: '#ffffff',
+        backgroundColor: null,
         useCORS: true
       }).then(canvas => {
         const link = document.createElement('a');
-        link.download = `SIGMA-SIX-Good-Morning-${today.getDate()}-${today.getMonth()+1}.png`;
+        link.download = `Suprabhat-SIGMA-SIX-${today.getDate()}-${today.getMonth()+1}.png`;
         link.href = canvas.toDataURL('image/png');
         link.click();
       });
