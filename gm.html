@@ -95,19 +95,30 @@
     display:flex;
     align-items:center;
     justify-content:center;
-    gap:8px;
-    margin-top:4px;
+    gap:10px;
+    margin-top:6px;
   }
   .hindi{
     font-family:'Noto Sans Devanagari',sans-serif;
-    font-size:clamp(26px,7.6vw,40px);
+    font-size:clamp(28px,8vw,42px);
     font-weight:900;
-    line-height:1.1;
-    color:#480975;
-    -webkit-text-stroke:1px #f6d78b;
-    text-shadow:0 2px 0 #8c5319,0 6px 16px rgba(255,245,210,.78);
+    line-height:1.18;
+    letter-spacing:0.4px;
+    color:#fff4cc;
+    -webkit-text-stroke:0;
+    paint-order:stroke fill;
+    text-shadow:
+      0 2px 0 #5b0c8c,
+      0 4px 0 #2e0549,
+      0 7px 16px rgba(0,0,0,.78),
+      0 0 14px rgba(255,213,92,.45);
   }
-  .flourish{width:clamp(38px,11vw,62px);height:20px;flex:0 0 auto}
+  .flourish{
+    width:clamp(34px,9.5vw,56px);
+    height:18px;
+    flex:0 0 auto;
+    filter:drop-shadow(0 2px 4px rgba(0,0,0,.65));
+  }
   .sub{
     display:inline-block;
     margin-top:6px;
@@ -127,26 +138,27 @@
     left:auto;
     z-index:4;
     width:56%;
-    padding:10px 12px 12px;
-    border-radius:16px;
-    background:linear-gradient(155deg,rgba(20,7,32,.64),rgba(20,7,32,.32));
-    border:1px solid rgba(255,222,138,.45);
+    padding:4px 6px;
+    background:transparent;
+    border:none;
+    border-radius:0;
+    box-shadow:none;
     text-align:right;
   }
   .q-open{
     float:left;
     margin:-6px 6px 0 0;
-    font:900 34px/0.7 Georgia,serif;
+    font:900 38px/0.7 Georgia,serif;
     color:#ffd84d;
-    text-shadow:0 2px 8px rgba(0,0,0,.8);
+    text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 4px #000;
   }
   .quote-text{
     font-family:'Noto Sans Devanagari',sans-serif;
-    font-size:clamp(12px,3.35vw,15.5px);
-    line-height:1.58;
+    font-size:clamp(12.5px,3.5vw,16px);
+    line-height:1.62;
     font-weight:700;
     color:#fffdf7;
-    text-shadow:0 2px 8px rgba(0,0,0,.95),0 0 2px #000;
+    text-shadow:0 2px 10px rgba(0,0,0,.98),0 1px 4px rgba(0,0,0,.95),0 0 2px #000;
   }
   .quote-text .highlight{
     color:#ffe14d;
@@ -155,10 +167,10 @@
   .q-close{
     display:block;
     text-align:right;
-    font:900 30px/0.5 Georgia,serif;
+    font:900 34px/0.5 Georgia,serif;
     color:#ffd84d;
     margin-top:6px;
-    text-shadow:0 2px 8px rgba(0,0,0,.8);
+    text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 4px #000;
   }
 
   .brand{
