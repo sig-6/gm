@@ -55,6 +55,34 @@
       rgba(15,5,24,.82) 100%);
   }
 
+  .cup-logo{
+    position:absolute;
+    top:68%;
+    left:26.5%;
+    z-index:3;
+    transform:translate(-50%,-50%) rotate(-3deg);
+    text-align:center;
+    pointer-events:none;
+    color:#4c0f74;
+    opacity:.9;
+    text-shadow:0 1px 0 rgba(255,255,255,.35);
+  }
+  .cup-sigma{
+    font-family:Georgia,serif;
+    font-size:clamp(30px,8.5vw,44px);
+    font-weight:900;
+    line-height:.88;
+    letter-spacing:0;
+  }
+  .cup-text{
+    font-family:'Poppins',sans-serif;
+    font-size:clamp(6.5px,1.9vw,9px);
+    font-weight:800;
+    letter-spacing:.9px;
+    margin-top:2px;
+    white-space:nowrap;
+  }
+
   .date{
     position:absolute;
     top:3.4%;
@@ -230,6 +258,10 @@
   <section class="poster" id="poster" aria-label="Daily Good Morning greeting">
     <img class="bg-img" id="bgImg" src="gm-background.jpg" alt="" crossorigin="anonymous">
     <div class="overlay"></div>
+    <div class="cup-logo" aria-hidden="true">
+      <div class="cup-sigma">Σ</div>
+      <div class="cup-text">SIGMA SIX</div>
+    </div>
     <div class="date" id="date">तारीख</div>
 
     <div class="head">
