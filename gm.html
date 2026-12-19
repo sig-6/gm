@@ -55,30 +55,32 @@
       rgba(15,5,24,.82) 100%);
   }
 
+  /* Cup front-body logo placement */
   .cup-logo{
     position:absolute;
-    top:68%;
-    left:26.5%;
+    top:70.8%;
+    left:27.8%;
     z-index:3;
-    transform:translate(-50%,-50%) rotate(-3deg);
+    transform:translate(-50%,-50%) rotate(-2deg) skewY(-3deg);
     text-align:center;
     pointer-events:none;
     color:#4c0f74;
-    opacity:.9;
-    text-shadow:0 1px 0 rgba(255,255,255,.35);
+    opacity:.86;
+    mix-blend-mode:multiply;
+    text-shadow:0 1px 0 rgba(255,255,255,.28);
   }
   .cup-sigma{
     font-family:Georgia,serif;
-    font-size:clamp(30px,8.5vw,44px);
+    font-size:clamp(26px,7.2vw,38px);
     font-weight:900;
-    line-height:.88;
+    line-height:.86;
     letter-spacing:0;
   }
   .cup-text{
     font-family:'Poppins',sans-serif;
-    font-size:clamp(6.5px,1.9vw,9px);
+    font-size:clamp(5.8px,1.65vw,8px);
     font-weight:800;
-    letter-spacing:.9px;
+    letter-spacing:.85px;
     margin-top:2px;
     white-space:nowrap;
   }
@@ -356,6 +358,7 @@ async function renderPosterBlob() {
     scale: 2,
     width: Math.round(rect.width),
     height: Math.round(rect.height),
+    backgroundColor: '#281236',
     useCORS: true,
     allowTaint: false,
     foreignObjectRendering: false,
