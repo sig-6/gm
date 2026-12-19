@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="2; url=gm.html">
   <title>SIGMA SIX • Good Morning Wishes</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
@@ -12,55 +11,28 @@
     :root {
       --bg: #07080f;
       --panel: rgba(18, 20, 32, 0.75);
-      --border: rgba(42, 46, 66, 0.8);
+      --border: rgba(42, 46, 66, 0.7);
       --green: #00f5a0;
       --cyan: #22d3ee;
       --purple: #a78bfa;
       --muted: #8b92a8;
       --white: #f5f7ff;
-      --glow-green: 0 0 25px rgba(0, 245, 160, 0.35);
-      --glow-cyan: 0 0 30px rgba(34, 211, 238, 0.3);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       background: 
-        radial-gradient(ellipse at 20% -10%, rgba(34, 211, 238, 0.12) 0%, transparent 50%),
-        radial-gradient(ellipse at 85% 0%, rgba(0, 245, 160, 0.08) 0%, transparent 45%),
-        radial-gradient(ellipse at 50% 100%, rgba(167, 139, 250, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 15% 0%, rgba(34, 211, 238, 0.13) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 10%, rgba(0, 245, 160, 0.09) 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 100%, rgba(167, 139, 250, 0.07) 0%, transparent 50%),
         var(--bg);
       color: var(--white);
       font-family: 'Inter', system-ui, sans-serif;
       overflow-x: hidden;
-    }
-
-    /* Floating particles background */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: 
-        radial-gradient(1.5px 1.5px at 20% 30%, rgba(34, 211, 238, 0.4), transparent),
-        radial-gradient(1.5px 1.5px at 70% 60%, rgba(0, 245, 160, 0.3), transparent),
-        radial-gradient(1px 1px at 40% 80%, rgba(167, 139, 250, 0.4), transparent),
-        radial-gradient(1.5px 1.5px at 90% 20%, rgba(34, 211, 238, 0.25), transparent);
-      background-size: 300px 300px;
-      animation: floatParticles 20s linear infinite;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    @keyframes floatParticles {
-      0% { transform: translateY(0); }
-      100% { transform: translateY(-50px); }
     }
 
     /* Header */
@@ -68,15 +40,13 @@
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(7, 8, 15, 0.85);
+      background: rgba(7, 8, 15, 0.88);
       backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
       padding: 16px 5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
     }
 
     .brand {
@@ -86,16 +56,12 @@
       letter-spacing: 1.5px;
       text-decoration: none;
       color: var(--white);
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
     }
 
     .brand span {
       background: linear-gradient(90deg, var(--cyan), var(--green));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      background-clip: text;
     }
 
     .sub {
@@ -103,11 +69,11 @@
       color: var(--muted);
       letter-spacing: 2.5px;
       text-transform: uppercase;
-      font-weight: 500;
+      margin-top: 3px;
     }
 
     .nav-btn {
-      border: 1px solid rgba(34, 211, 238, 0.3);
+      border: 1px solid rgba(34, 211, 238, 0.35);
       background: rgba(23, 26, 40, 0.8);
       color: var(--white);
       border-radius: 12px;
@@ -116,44 +82,36 @@
       font-size: 13px;
       text-decoration: none;
       transition: all 0.25s ease;
-      position: relative;
-      overflow: hidden;
     }
 
     .nav-btn:hover {
       border-color: var(--cyan);
       color: var(--cyan);
-      box-shadow: var(--glow-cyan);
-      transform: translateY(-1px);
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.25);
     }
 
-    /* Main */
+    /* Main Content */
     main {
       flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 40px 20px;
-      position: relative;
-      z-index: 1;
     }
 
     .card {
       width: 100%;
-      max-width: 460px;
+      max-width: 560px;
       background: var(--panel);
       backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(42, 46, 66, 0.7);
-      border-radius: 24px;
-      padding: 44px 32px;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 48px 36px;
       text-align: center;
-      box-shadow: 
-        0 25px 60px rgba(0, 0, 0, 0.5),
-        0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
       position: relative;
       overflow: hidden;
-      animation: cardAppear 0.6s ease-out;
+      animation: cardIn 0.7s ease-out;
     }
 
     .card::before {
@@ -162,108 +120,72 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.5), transparent);
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--green), transparent);
     }
 
-    @keyframes cardAppear {
-      from {
-        opacity: 0;
-        transform: translateY(20px) scale(0.97);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(25px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Spinner */
-    .spinner-wrap {
-      position: relative;
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 26px;
-    }
-
-    .spinner {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      border: 3px solid transparent;
-      border-top-color: var(--green);
-      border-right-color: var(--cyan);
-      animation: spin 1s linear infinite;
-      box-shadow: var(--glow-green);
-    }
-
-    .spinner-inner {
-      position: absolute;
-      inset: 10px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      border-bottom-color: var(--purple);
-      animation: spinReverse 1.4s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes spinReverse {
-      to { transform: rotate(-360deg); }
-    }
-
-    h1 {
+    .greeting {
       font-family: 'Orbitron', sans-serif;
-      font-size: clamp(20px, 5vw, 26px);
-      font-weight: 700;
-      margin-bottom: 14px;
-      letter-spacing: 0.5px;
-      line-height: 1.3;
+      font-size: clamp(26px, 6vw, 36px);
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
     }
 
-    h1 em {
-      font-style: normal;
+    .greeting span {
       background: linear-gradient(90deg, var(--cyan), var(--green));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      background-clip: text;
     }
 
-    .desc {
+    .date {
+      font-size: 15px;
       color: var(--muted);
-      font-size: 14px;
-      line-height: 1.7;
-      margin-bottom: 28px;
-      max-width: 340px;
-      margin-left: auto;
-      margin-right: auto;
+      margin-bottom: 32px;
+      letter-spacing: 0.5px;
     }
 
-    .cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(110deg, #00c98b 0%, #22d3ee 100%);
-      color: #041018;
-      font-weight: 800;
-      font-size: 14px;
-      text-decoration: none;
-      padding: 14px 28px;
-      border-radius: 14px;
-      transition: all 0.25s ease;
-      box-shadow: 0 8px 25px rgba(0, 201, 139, 0.3);
+    .quote-box {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(34, 211, 238, 0.15);
+      border-radius: 20px;
+      padding: 28px 24px;
+      margin-bottom: 30px;
       position: relative;
-      overflow: hidden;
     }
 
-    .cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(0, 201, 139, 0.45);
+    .quote-icon {
+      font-size: 28px;
+      color: var(--cyan);
+      opacity: 0.6;
+      margin-bottom: 12px;
     }
 
-    .cta:active {
-      transform: translateY(0);
+    .quote {
+      font-size: 18px;
+      line-height: 1.7;
+      font-weight: 500;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .author {
+      font-size: 13px;
+      color: var(--green);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .motto {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+      font-style: italic;
     }
 
     /* Footer */
@@ -274,15 +196,12 @@
       text-align: center;
       font-size: 13px;
       color: var(--muted);
-      position: relative;
-      z-index: 1;
     }
 
     footer strong {
       color: var(--white);
       font-family: 'Orbitron', sans-serif;
       letter-spacing: 1px;
-      font-weight: 700;
     }
 
     footer .links {
@@ -298,77 +217,39 @@
       text-decoration: none;
       font-weight: 600;
       font-size: 12px;
-      transition: all 0.2s ease;
-      position: relative;
+      transition: 0.2s;
     }
 
-    footer a::after {
-      content: '';
-      position: absolute;
-      bottom: -2px;
-      left: 0;
-      width: 0;
-      height: 1px;
-      background: var(--cyan);
-      transition: width 0.25s ease;
-    }
+    footer a:hover { color: var(--green); }
 
-    footer a:hover {
-      color: var(--green);
-    }
-
-    footer a:hover::after {
-      width: 100%;
-      background: var(--green);
-    }
-
-    /* Responsive */
-    @media (max-width: 480px) {
-      .card {
-        padding: 36px 22px;
-      }
-
-      .nav-btn {
-        padding: 9px 14px;
-        font-size: 12px;
-      }
+    @media (max-width: 500px) {
+      .card { padding: 36px 22px; }
+      .quote { font-size: 16px; }
     }
   </style>
-
-  <script>
-    setTimeout(function () {
-      window.location.replace('gm.html');
-    }, 1600);
-  </script>
 </head>
 <body>
 
   <header>
     <div>
-      <a href="index.html" class="brand">
-        SIGMA <span>SIX</span>
-        <div class="sub">Relationship Build Empires</div>
-      </a>
+      <a href="index.html" class="brand">SIGMA <span>SIX</span></a>
+      <div class="sub">Relationship Build Empires</div>
     </div>
-    <a href="gm.html" class="nav-btn">Open Wishes →</a>
+    <a href="index.html" class="nav-btn">← Dashboard</a>
   </header>
 
   <main>
     <div class="card">
-      <div class="spinner-wrap">
-        <div class="spinner"></div>
-        <div class="spinner-inner"></div>
+      <div class="greeting">Good <span>Morning</span></div>
+      <div class="date" id="todayDate">Loading date...</div>
+
+      <div class="quote-box">
+        <div class="quote-icon">❝</div>
+        <div class="quote" id="dailyQuote">Loading today's motivation...</div>
+        <div class="author" id="quoteAuthor"></div>
       </div>
 
-      <h1>Opening <em>Good Morning Wishes…</em></h1>
-
-      <p class="desc">
-        Aapko SIGMA SIX ke daily motivational Good Morning page par redirect kiya ja raha hai.
-      </p>
-
-      <a href="gm.html" class="cta">
-        Click here if not redirected
-      </a>
+      <div class="motto">Dream Big • Think Big • Grow Together</div>
     </div>
   </main>
 
@@ -380,6 +261,60 @@
       <a href="buysell-history.html">Buy-Sell History</a>
     </div>
   </footer>
+
+  <script>
+    // ========== Daily Motivational Quotes ==========
+    const quotes = [
+      { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+      { text: "Success is not final, failure is not fatal: It is the courage to continue that counts.", author: "Winston Churchill" },
+      { text: "Believe you can and you're halfway there.", author: "Theodore Roosevelt" },
+      { text: "Your time is limited, don't waste it living someone else's life.", author: "Steve Jobs" },
+      { text: "The future belongs to those who believe in the beauty of their dreams.", author: "Eleanor Roosevelt" },
+      { text: "It does not matter how slowly you go as long as you do not stop.", author: "Confucius" },
+      { text: "Everything you've ever wanted is on the other side of fear.", author: "George Addair" },
+      { text: "Hardships often prepare ordinary people for an extraordinary destiny.", author: "C.S. Lewis" },
+      { text: "Don't watch the clock; do what it does. Keep going.", author: "Sam Levenson" },
+      { text: "The best way to predict the future is to create it.", author: "Abraham Lincoln" },
+      { text: "You are never too old to set another goal or to dream a new dream.", author: "C.S. Lewis" },
+      { text: "Dream big. Start small. Act now.", author: "Robin Sharma" },
+      { text: "Push yourself, because no one else is going to do it for you.", author: "Unknown" },
+      { text: "Great things never come from comfort zones.", author: "Unknown" },
+      { text: "Wake up with determination. Go to bed with satisfaction.", author: "Unknown" },
+      { text: "Do something today that your future self will thank you for.", author: "Sean Patrick Flanery" },
+      { text: "Little by little, one travels far.", author: "J.R.R. Tolkien" },
+      { text: "The secret of getting ahead is getting started.", author: "Mark Twain" },
+      { text: "Don't limit your challenges. Challenge your limits.", author: "Unknown" },
+      { text: "Success usually comes to those who are too busy to be looking for it.", author: "Henry David Thoreau" },
+      { text: "Opportunities don't happen. You create them.", author: "Chris Grosser" },
+      { text: "If you want to achieve greatness, stop asking for permission.", author: "Anonymous" },
+      { text: "The harder you work for something, the greater you'll feel when you achieve it.", author: "Unknown" },
+      { text: "Dream it. Wish it. Do it.", author: "Unknown" },
+      { text: "Stay positive. Work hard. Make it happen.", author: "Unknown" },
+      { text: "Your limitation—it's only your imagination.", author: "Unknown" },
+      { text: "Sometimes later becomes never. Do it now.", author: "Unknown" },
+      { text: "Great things never come from comfort zones.", author: "Unknown" },
+      { text: "Dream bigger. Do bigger.", author: "Unknown" },
+      { text: "Don't stop when you're tired. Stop when you're done.", author: "Unknown" },
+      { text: "Wake up. Kick ass. Repeat.", author: "Unknown" }
+    ];
+
+    // Get today's date
+    const today = new Date();
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('todayDate').textContent = today.toLocaleDateString('en-IN', options);
+
+    // Select quote based on day of year (changes every day)
+    const start = new Date(today.getFullYear(), 0, 0);
+    const diff = today - start;
+    const oneDay = 1000 * 60 * 60 * 24;
+    const dayOfYear = Math.floor(diff / oneDay);
+
+    const quoteIndex = dayOfYear % quotes.length;
+    const selected = quotes[quoteIndex];
+
+    document.getElementById('dailyQuote').textContent = selected.text;
+    document.getElementById('quoteAuthor').textContent = "— " + selected.author;
+  </script>
 
 </body>
 </html>
