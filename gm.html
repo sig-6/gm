@@ -25,9 +25,9 @@
 
   .poster{
     position:relative;
-    isolation:isolate;
-    overflow:hidden;
+    width:100%;
     aspect-ratio:2/3;
+    overflow:hidden;
     border-radius:24px;
     background:#281236;
     border:2px solid #f2cf7e;
@@ -40,26 +40,28 @@
     height:100%;
     object-fit:cover;
     object-position:center;
-    z-index:0;
+    z-index:1;
+    pointer-events:none;
   }
-  .poster::before{
-    content:"";
+  .overlay{
     position:absolute;
     inset:0;
-    z-index:1;
+    z-index:2;
+    pointer-events:none;
     background:linear-gradient(180deg,
-      rgba(22,7,36,.34) 0%,
+      rgba(22,7,36,.36) 0%,
       rgba(22,7,36,.08) 34%,
-      rgba(16,6,26,.16) 62%,
-      rgba(15,5,24,.78) 100%);
+      rgba(16,6,26,.14) 64%,
+      rgba(15,5,24,.82) 100%);
   }
-  .poster > :not(.bg-img){position:relative;z-index:2}
 
   .date{
     position:absolute;
     top:3.4%;
-    right:4.2%;
-    max-width:86%;
+    right:4%;
+    left:auto;
+    z-index:4;
+    max-width:92%;
     padding:7px 15px;
     border-radius:999px;
     border:1.5px solid #f5cf76;
@@ -75,18 +77,19 @@
 
   .head{
     position:absolute;
-    top:12.5%;
+    top:10.5%;
     left:4%;
-    width:92%;
+    right:4%;
+    z-index:4;
     text-align:center;
   }
   .gm{
     font-family:'Great Vibes',cursive;
-    font-size:clamp(56px,15.5vw,82px);
-    line-height:.92;
+    font-size:clamp(54px,15vw,78px);
+    line-height:.94;
     color:#3a0763;
-    -webkit-text-stroke:1.4px #f7dc94;
-    text-shadow:0 3px 0 #7b4312,0 8px 20px rgba(255,246,214,.72);
+    -webkit-text-stroke:1.3px #f7dc94;
+    text-shadow:0 3px 0 #7b4312,0 8px 20px rgba(255,246,214,.75);
   }
   .hindi-row{
     display:flex;
@@ -97,51 +100,53 @@
   }
   .hindi{
     font-family:'Noto Sans Devanagari',sans-serif;
-    font-size:clamp(28px,8vw,42px);
+    font-size:clamp(26px,7.6vw,40px);
     font-weight:900;
     line-height:1.1;
     color:#480975;
     -webkit-text-stroke:1px #f6d78b;
     text-shadow:0 2px 0 #8c5319,0 6px 16px rgba(255,245,210,.78);
   }
-  .flourish{width:clamp(42px,12vw,66px);height:22px;flex:0 0 auto;opacity:.95}
+  .flourish{width:clamp(38px,11vw,62px);height:20px;flex:0 0 auto}
   .sub{
     display:inline-block;
     margin-top:6px;
     padding:3px 13px;
     border-radius:999px;
-    background:rgba(255,248,232,.78);
+    background:rgba(255,248,232,.84);
     color:#240b36;
-    font-size:clamp(10.5px,3vw,13.5px);
+    font-size:clamp(10px,2.9vw,13px);
     font-weight:700;
-    box-shadow:0 3px 12px rgba(0,0,0,.22);
+    box-shadow:0 3px 12px rgba(0,0,0,.25);
   }
 
   .quote{
     position:absolute;
-    top:44%;
-    right:4.5%;
-    width:57%;
+    top:43%;
+    right:4%;
+    left:auto;
+    z-index:4;
+    width:56%;
     padding:10px 12px 12px;
     border-radius:16px;
-    background:linear-gradient(155deg,rgba(20,7,32,.56),rgba(20,7,32,.24));
+    background:linear-gradient(155deg,rgba(20,7,32,.64),rgba(20,7,32,.32));
+    border:1px solid rgba(255,222,138,.45);
     text-align:right;
   }
   .q-open{
-    display:inline-block;
     float:left;
     margin:-6px 6px 0 0;
-    font:900 38px/0.7 Georgia,serif;
+    font:900 34px/0.7 Georgia,serif;
     color:#ffd84d;
-    text-shadow:0 2px 8px rgba(0,0,0,.75);
+    text-shadow:0 2px 8px rgba(0,0,0,.8);
   }
   .quote-text{
     font-family:'Noto Sans Devanagari',sans-serif;
-    font-size:clamp(12.5px,3.55vw,16.5px);
-    line-height:1.62;
+    font-size:clamp(12px,3.35vw,15.5px);
+    line-height:1.58;
     font-weight:700;
     color:#fffdf7;
-    text-shadow:0 2px 8px rgba(0,0,0,.92),0 0 2px #000;
+    text-shadow:0 2px 8px rgba(0,0,0,.95),0 0 2px #000;
   }
   .quote-text .highlight{
     color:#ffe14d;
@@ -150,19 +155,21 @@
   .q-close{
     display:block;
     text-align:right;
-    font:900 34px/0.5 Georgia,serif;
+    font:900 30px/0.5 Georgia,serif;
     color:#ffd84d;
     margin-top:6px;
-    text-shadow:0 2px 8px rgba(0,0,0,.75);
+    text-shadow:0 2px 8px rgba(0,0,0,.8);
   }
 
   .brand{
     position:absolute;
-    bottom:3.4%;
+    bottom:3%;
     left:8%;
-    width:84%;
-    padding:10px 18px 12px;
-    border-radius:26px;
+    right:8%;
+    top:auto;
+    z-index:4;
+    padding:9px 16px 11px;
+    border-radius:24px;
     border:2px solid #f4cf79;
     background:radial-gradient(circle at 50% 0%,#6d1db0 0%,#350a5e 68%,#20053b 100%);
     box-shadow:0 10px 26px rgba(0,0,0,.65),0 0 18px rgba(255,212,102,.35);
@@ -175,7 +182,7 @@
     font-weight:700;
   }
   .sigma{
-    font-size:clamp(24px,7.2vw,36px);
+    font-size:clamp(22px,6.8vw,34px);
     font-weight:900;
     letter-spacing:3px;
     line-height:1.08;
@@ -210,6 +217,7 @@
 <main class="wrap">
   <section class="poster" id="poster" aria-label="Daily Good Morning greeting">
     <img class="bg-img" id="bgImg" src="gm-background.jpg" alt="" crossorigin="anonymous">
+    <div class="overlay"></div>
     <div class="date" id="date">तारीख</div>
 
     <div class="head">
@@ -299,10 +307,14 @@ async function ensureBgReady() {
 async function renderPosterBlob() {
   await ensureBgReady();
   const poster = document.getElementById('poster');
+  const rect = poster.getBoundingClientRect();
   const canvas = await html2canvas(poster, {
     scale: 2,
+    width: Math.round(rect.width),
+    height: Math.round(rect.height),
     useCORS: true,
     allowTaint: false,
+    foreignObjectRendering: false,
     logging: false
   });
   return new Promise((resolve, reject) => {
@@ -333,7 +345,7 @@ dlBtn.onclick = async () => {
     triggerDownload(blob, `GM-SIGMA-SIX-${day}.${ext}`);
     statusEl.textContent = 'Image download हो गई है।';
   } catch (e) {
-    statusEl.textContent = 'Download में दिक्कत आई (local file CORS हो सकता है); Live server/GitHub Pages पर चलाएं।';
+    statusEl.textContent = 'Download में दिक्कत आई; Live server/GitHub Pages पर चलाएं।';
   } finally {
     dlBtn.disabled = shareBtn.disabled = false;
   }
