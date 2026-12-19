@@ -10,165 +10,286 @@
 
   <style>
     :root {
-      --bg: #0a0b12;
-      --panel: #12141f;
-      --border: #2a2e42;
+      --bg: #07080f;
+      --panel: rgba(18, 20, 32, 0.75);
+      --border: rgba(42, 46, 66, 0.8);
       --green: #00f5a0;
       --cyan: #22d3ee;
-      --muted: #9298ad;
+      --purple: #a78bfa;
+      --muted: #8b92a8;
       --white: #f5f7ff;
+      --glow-green: 0 0 25px rgba(0, 245, 160, 0.35);
+      --glow-cyan: 0 0 30px rgba(34, 211, 238, 0.3);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      margin: 0;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      background:
-        radial-gradient(circle at 15% 0%, #17152c 0, transparent 35%),
-        radial-gradient(circle at 90% 10%, #10252b 0, transparent 30%),
+      background: 
+        radial-gradient(ellipse at 20% -10%, rgba(34, 211, 238, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 0%, rgba(0, 245, 160, 0.08) 0%, transparent 45%),
+        radial-gradient(ellipse at 50% 100%, rgba(167, 139, 250, 0.06) 0%, transparent 50%),
         var(--bg);
       color: var(--white);
-      font-family: Inter, Arial, sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Floating particles background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: 
+        radial-gradient(1.5px 1.5px at 20% 30%, rgba(34, 211, 238, 0.4), transparent),
+        radial-gradient(1.5px 1.5px at 70% 60%, rgba(0, 245, 160, 0.3), transparent),
+        radial-gradient(1px 1px at 40% 80%, rgba(167, 139, 250, 0.4), transparent),
+        radial-gradient(1.5px 1.5px at 90% 20%, rgba(34, 211, 238, 0.25), transparent);
+      background-size: 300px 300px;
+      animation: floatParticles 20s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes floatParticles {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50px); }
     }
 
     /* Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 5;
-      background: rgba(10, 11, 18, 0.92);
-      backdrop-filter: blur(14px);
+      z-index: 10;
+      background: rgba(7, 8, 15, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 5%;
+      padding: 16px 5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
     }
 
     .brand {
-      font-family: Orbitron, sans-serif;
+      font-family: 'Orbitron', sans-serif;
       font-weight: 800;
-      font-size: 18px;
-      letter-spacing: 1.2px;
+      font-size: 20px;
+      letter-spacing: 1.5px;
       text-decoration: none;
       color: var(--white);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
 
-    .brand span { color: var(--cyan); }
+    .brand span {
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
 
     .sub {
       font-size: 10px;
       color: var(--muted);
-      letter-spacing: 2px;
-      margin-top: 3px;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
+      font-weight: 500;
     }
 
     .nav-btn {
-      border: 1px solid var(--border);
-      background: #171a28;
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      background: rgba(23, 26, 40, 0.8);
       color: var(--white);
-      border-radius: 10px;
-      padding: 9px 14px;
+      border-radius: 12px;
+      padding: 10px 18px;
       font-weight: 700;
-      font-size: 12px;
+      font-size: 13px;
       text-decoration: none;
-      transition: 0.2s ease;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
     }
 
-    .nav-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .nav-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: var(--glow-cyan);
+      transform: translateY(-1px);
+    }
 
-    /* Center Redirect Card */
+    /* Main */
     main {
       flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 30px 18px;
+      padding: 40px 20px;
+      position: relative;
+      z-index: 1;
     }
 
     .card {
       width: 100%;
-      max-width: 480px;
-      background: linear-gradient(145deg, #1a1d2b, #111521);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 36px 26px;
+      max-width: 460px;
+      background: var(--panel);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(42, 46, 66, 0.7);
+      border-radius: 24px;
+      padding: 44px 32px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      box-shadow: 
+        0 25px 60px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+      position: relative;
+      overflow: hidden;
+      animation: cardAppear 0.6s ease-out;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.5), transparent);
+    }
+
+    @keyframes cardAppear {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Spinner */
+    .spinner-wrap {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 26px;
     }
 
     .spinner {
-      width: 42px;
-      height: 42px;
-      margin: 0 auto 18px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
-      border: 3px solid rgba(34, 211, 238, 0.2);
+      border: 3px solid transparent;
       border-top-color: var(--green);
-      animation: spin 0.9s linear infinite;
+      border-right-color: var(--cyan);
+      animation: spin 1s linear infinite;
+      box-shadow: var(--glow-green);
+    }
+
+    .spinner-inner {
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      border-bottom-color: var(--purple);
+      animation: spinReverse 1.4s linear infinite;
     }
 
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
 
+    @keyframes spinReverse {
+      to { transform: rotate(-360deg); }
+    }
+
     h1 {
-      font-family: Orbitron, sans-serif;
-      font-size: clamp(18px, 4vw, 24px);
-      margin: 0 0 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(20px, 5vw, 26px);
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+      line-height: 1.3;
     }
 
     h1 em {
       font-style: normal;
-      color: var(--cyan);
+      background: linear-gradient(90deg, var(--cyan), var(--green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
     .desc {
       color: var(--muted);
-      font-size: 13px;
-      line-height: 1.6;
-      margin: 0 0 22px;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 28px;
+      max-width: 340px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
     .cta {
-      display: inline-block;
-      background: linear-gradient(110deg, #00c98b, #22d3ee);
-      color: #06121a;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(110deg, #00c98b 0%, #22d3ee 100%);
+      color: #041018;
       font-weight: 800;
-      font-size: 13px;
+      font-size: 14px;
       text-decoration: none;
-      padding: 12px 24px;
-      border-radius: 12px;
-      transition: transform 0.15s ease;
+      padding: 14px 28px;
+      border-radius: 14px;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 25px rgba(0, 201, 139, 0.3);
+      position: relative;
+      overflow: hidden;
     }
 
-    .cta:hover { transform: translateY(-1px); }
+    .cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0, 201, 139, 0.45);
+    }
+
+    .cta:active {
+      transform: translateY(0);
+    }
 
     /* Footer */
     footer {
-      background: #0d0f18;
+      background: rgba(10, 12, 20, 0.9);
       border-top: 1px solid var(--border);
-      padding: 18px 5%;
+      padding: 22px 5%;
       text-align: center;
-      font-size: 12px;
+      font-size: 13px;
       color: var(--muted);
+      position: relative;
+      z-index: 1;
     }
 
     footer strong {
       color: var(--white);
-      font-family: Orbitron, sans-serif;
-      letter-spacing: 0.8px;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 1px;
+      font-weight: 700;
     }
 
     footer .links {
-      margin-top: 8px;
+      margin-top: 12px;
       display: flex;
       justify-content: center;
-      gap: 16px;
+      gap: 22px;
       flex-wrap: wrap;
     }
 
@@ -176,36 +297,78 @@
       color: var(--cyan);
       text-decoration: none;
       font-weight: 600;
-      font-size: 11px;
+      font-size: 12px;
+      transition: all 0.2s ease;
+      position: relative;
     }
 
-    footer a:hover { text-decoration: underline; }
+    footer a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--cyan);
+      transition: width 0.25s ease;
+    }
+
+    footer a:hover {
+      color: var(--green);
+    }
+
+    footer a:hover::after {
+      width: 100%;
+      background: var(--green);
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .card {
+        padding: 36px 22px;
+      }
+
+      .nav-btn {
+        padding: 9px 14px;
+        font-size: 12px;
+      }
+    }
   </style>
 
   <script>
     setTimeout(function () {
       window.location.replace('gm.html');
-    }, 1500);
+    }, 1600);
   </script>
 </head>
 <body>
 
   <header>
     <div>
-      <a href="index.html" class="brand">SIGMA <span>SIX</span></a>
-      <div class="sub">Relationship Build Empires</div>
+      <a href="index.html" class="brand">
+        SIGMA <span>SIX</span>
+        <div class="sub">Relationship Build Empires</div>
+      </a>
     </div>
     <a href="gm.html" class="nav-btn">Open Wishes →</a>
   </header>
 
   <main>
     <div class="card">
-      <div class="spinner" aria-hidden="true"></div>
+      <div class="spinner-wrap">
+        <div class="spinner"></div>
+        <div class="spinner-inner"></div>
+      </div>
+
       <h1>Opening <em>Good Morning Wishes…</em></h1>
+
       <p class="desc">
         Aapko SIGMA SIX ke daily motivational Good Morning page par redirect kiya ja raha hai.
       </p>
-      <a href="gm.html" class="cta">Click here if not redirected</a>
+
+      <a href="gm.html" class="cta">
+        Click here if not redirected
+      </a>
     </div>
   </main>
 
