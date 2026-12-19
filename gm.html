@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17102f">
+<title>SIGMA SIX • Good Morning Wishes</title>
+<style>
+:root{--bg:#100b20;--panel:#1c1533;--gold:#f6d58a;--muted:#bdb3d4}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0%,#38245d 0,#17102b 48%,#0b0815 100%);color:#fff;font-family:Inter,Segoe UI,Arial,sans-serif;padding:24px}
+.wrap{max-width:900px;margin:0 auto}
+header{text-align:center;margin:4px 0 22px}
+.brand{letter-spacing:5px;color:var(--gold);font-weight:800;font-size:13px}
+h1{font-size:clamp(26px,5vw,42px);margin:10px 0 6px}
+.sub{color:var(--muted);font-size:14px}
+.card-shell{background:rgba(255,255,255,.06);border:1px solid rgba(246,213,138,.25);border-radius:22px;padding:16px;box-shadow:0 20px 70px #0008}
+canvas{display:block;width:100%;height:auto;max-width:540px;margin:0 auto;border-radius:14px;background:#26194a}
+.date-line{text-align:center;color:#e7d8b5;font-size:13px;margin:14px 0 4px}
+.quote-caption{text-align:center;color:#d2c8e4;font-size:13px;margin:0 0 14px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+button{border:0;border-radius:999px;padding:13px 20px;font-weight:750;font-size:14px;cursor:pointer}
+.primary{background:linear-gradient(135deg,#ffe4a2,#d9a94f);color:#241632}
+.secondary{background:#352653;color:#fff;border:1px solid #715d91}
+.note{text-align:center;color:#a99fbb;font-size:12px;line-height:1.6;margin:15px auto 0;max-width:620px}
+.status{text-align:center;color:#f3d99c;font-size:13px;min-height:20px;margin-top:10px}
+@media(max-width:520px){body{padding:14px}.card-shell{padding:9px;border-radius:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">SIGMA SIX</div>
+  <h1>Good Morning Wishes</h1>
+  <div class="sub">A fresh thought to begin every day with positivity</div>
+</header>
+<main class="card-shell">
+  <canvas id="wishCanvas" width="1080" height="1350" aria-label="Daily Good Morning greeting image"></canvas>
+  <div class="date-line" id="dateText"></div>
+  <p class="quote-caption">A new motivational thought every day</p>
+  <div class="actions">
+    <button class="primary" id="shareBtn">☀️ Share on WhatsApp</button>
+    <button class="secondary" id="downloadBtn">⬇ Download Image</button>
+    <button class="secondary" id="newBtn">↻ Refresh Today’s Wish</button>
+  </div>
+  <div class="status" id="status" role="status"></div>
+</main>
+<p class="note">Share opens your phone’s sharing menu when image sharing is supported. Choose WhatsApp to send the greeting image. On unsupported browsers, download the image and attach it in WhatsApp.</p>
+</div>
+<script>
+const quotes = [
+["Every sunrise brings a fresh chance to begin again.","Take one brave step today; small steps create big journeys."],
+["Wake up with gratitude and move forward with courage.","Your attitude today can shape your tomorrow."],
+["Dream with purpose, work with patience.","Your consistent efforts will write your success story."],
+["Let yesterday teach you, not hold you back.","Today is another opportunity to grow stronger."],
+["A positive mind finds a way through every challenge.","Believe in your effort and keep moving forward."],
+["Success begins when you decide not to give up.","Stay focused, stay humble, and keep improving."],
+["Make today meaningful with kindness and action.","The best time to take a good step is now."],
+["Big achievements begin with simple daily habits.","Be patient with progress and faithful to your goals."],
+["Your energy introduces you before your words do.","Choose optimism, spread kindness, and shine today."],
+["Do not wait for the perfect moment.","Make this moment better with the action you take."],
+["A calm mind and a grateful heart are powerful.","Meet today with confidence, peace, and purpose."],
+["Every day is a blank page in your story.","Write something today that makes you proud."],
+["Challenges are invitations to discover your strength.","Face them with courage and learn as you go."],
+["Keep your goals high and your discipline steady.","Progress grows when effort becomes a habit."],
+["Kind words can brighten someone’s entire day.","Share encouragement wherever your journey takes you."],
+["Your future is built by what you do today.","Give your best to the moment in front of you."],
+["Be stronger than your excuses and kinder than your fears.","One focused day at a time makes a difference."],
+["Gratitude turns ordinary mornings into blessings.","Notice the good, nurture the hope, and move ahead."],
+["You do not need to see the whole path.","Just take the next step with faith and courage."],
+["Let your actions speak louder than your plans.","Consistency is the quiet power behind achievement."],
+["A fresh morning means fresh possibilities.","Open your mind, lift your spirit, and begin."],
+["Choose progress over perfection today.","Every sincere effort takes you a little further."],
+["The light you look for often begins within you.","Keep hope alive and let your actions reflect it."],
+["Be the reason someone smiles today.","Kindness is a simple gift with lasting impact."],
+["Your pace is your own; keep moving forward.","Steady progress is still progress worth celebrating."],
+["Turn your worries into plans and your plans into action.","A clear mind makes room for better possibilities."],
+["Courage is taking the next step despite uncertainty.","Trust your preparation and give today your best."],
+["Plant good thoughts and water them with action.","With patience, your efforts can bloom."],
+["A peaceful heart makes a beautiful beginning.","Carry patience, purpose, and positivity into today."],
+["Make room for hope and work for what matters.","A brighter tomorrow begins with today’s choices."]
+];
+const canvas=document.getElementById('wishCanvas');
+const ctx=canvas.getContext('2d');
+const dateText=document.getElementById('dateText');
+const statusEl=document.getElementById('status');
+const todayKey=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+function getDate(){return new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}))}
+function draw(){
+ const d=getDate();
+ const dayNumber=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
+ const q=quotes[((dayNumber%quotes.length)+quotes.length)%quotes.length];
+ const date=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(new Date());
+ dateText.textContent=date;
+ // Premium dawn sky
+ const sky=ctx.createLinearGradient(0,0,0,1350);
+ sky.addColorStop(0,'#171536');sky.addColorStop(.34,'#51406f');sky.addColorStop(.62,'#e99a78');sky.addColorStop(1,'#f7c88d');
+ ctx.fillStyle=sky;ctx.fillRect(0,0,1080,1350);
+ // Soft atmospheric light
+ const glow=ctx.createRadialGradient(545,555,15,545,555,560);
+ glow.addColorStop(0,'rgba(255,244,204,.98)');glow.addColorStop(.22,'rgba(255,213,159,.64)');glow.addColorStop(.58,'rgba(255,177,143,.18)');glow.addColorStop(1,'rgba(255,177,143,0)');
+ ctx.fillStyle=glow;ctx.fillRect(0,80,1080,1000);
+ // Sun
+ ctx.shadowColor='rgba(255,227,174,.65)';ctx.shadowBlur=65;ctx.fillStyle='#fff0c8';ctx.beginPath();ctx.arc(540,565,142,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+ // Distant mountain layers
+ function hill(color,base,amp,phase){ctx.beginPath();ctx.moveTo(0,base);for(let x=0;x<=1080;x+=18){let y=base-Math.sin((x/1080*Math.PI*2)+phase)*amp-Math.sin((x/1080*Math.PI*4)+phase*.7)*amp*.28;ctx.lineTo(x,y)}ctx.lineTo(1080,1350);ctx.lineTo(0,1350);ctx.closePath();ctx.fillStyle=color;ctx.fill()}
+ hill('#6a547c',790,85,.4);hill('#42385f',875,92,2.1);hill('#282747',965,72,4.1);
+ // Foreground silhouette and warm reflection
+ const reflection=ctx.createLinearGradient(0,880,0,1350);reflection.addColorStop(0,'rgba(255,211,157,.22)');reflection.addColorStop(1,'rgba(19,22,48,.2)');ctx.fillStyle=reflection;ctx.fillRect(0,870,1080,480);
+ // Small birds
+ ctx.strokeStyle='rgba(47,37,66,.72)';ctx.lineWidth=5;ctx.lineCap='round';
+ [[180,370],[240,330],[830,365],[895,410],[760,300]].forEach(([x,y],i)=>{ctx.beginPath();ctx.moveTo(x-22,y+8);ctx.quadraticCurveTo(x,y-12,x+22,y+8);ctx.stroke()});
+ // Delicate golden frame
+ ctx.strokeStyle='rgba(255,231,183,.92)';ctx.lineWidth=3;ctx.strokeRect(38,38,1004,1274);
+ ctx.strokeStyle='rgba(255,255,255,.42)';ctx.lineWidth=1.5;ctx.strokeRect(54,54,972,1242);
+ // Brand header
+ ctx.textAlign='center';ctx.shadowColor='rgba(0,0,0,.28)';ctx.shadowBlur=12;
+ ctx.fillStyle='#ffe9b8';ctx.font='800 34px Arial';ctx.letterSpacing='12px';ctx.fillText('SIGMA SIX',540,145);ctx.letterSpacing='0px';
+ ctx.fillStyle='rgba(255,245,224,.92)';ctx.font='500 20px Arial';ctx.letterSpacing='5px';ctx.fillText('A NEW DAY • A NEW POSSIBILITY',540,190);ctx.letterSpacing='0px';ctx.shadowBlur=0;
+ // Frosted-style quote panel
+ const px=105,py=795,pw=870,ph=455;
+ ctx.fillStyle='rgba(22,19,49,.72)';ctx.beginPath();ctx.roundRect(px,py,pw,ph,34);ctx.fill();
+ ctx.strokeStyle='rgba(255,229,181,.82)';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(px,py,pw,ph,34);ctx.stroke();
+ // tiny gold divider
+ ctx.fillStyle='#f6d58a';ctx.fillRect(450,850,180,4);
+ ctx.fillStyle='#fff8eb';ctx.font='800 76px Georgia';ctx.fillText('GOOD MORNING',540,960);
+ ctx.fillStyle='#f6d58a';ctx.font='600 28px Arial';ctx.fillText(date.toUpperCase(),540,1025);
+ ctx.fillStyle='#fff';ctx.font='500 34px Georgia';wrapText(q[0],ctx,540,1100,750,43);
+ ctx.fillStyle='#f7dcae';ctx.font='italic 31px Georgia';wrapText(q[1],ctx,540,1190,750,41);
+ // Signature footer
+ ctx.fillStyle='rgba(255,245,224,.9)';ctx.font='600 21px Arial';ctx.letterSpacing='4px';ctx.fillText('START WITH FAITH • MOVE WITH PURPOSE',540,1290);ctx.letterSpacing='0px';
+}
+function wrapText(text,context,x,y,maxWidth,lineHeight){
+ const words=text.split(' ');let line='',lines=[];
+ for(const word of words){const test=line?line+' '+word:word;if(context.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}
+ if(line)lines.push(line);
+ const start=y-((lines.length-1)*lineHeight)/2;
+ lines.forEach((l,i)=>context.fillText(l,x,start+i*lineHeight));
+}
+function fileFromCanvas(){return new Promise(resolve=>canvas.toBlob(b=>resolve(new File([b],'good-morning-sigma.jpg',{type:'image/jpeg'})),'image/jpeg',.94))}
+document.getElementById('downloadBtn').addEventListener('click',()=>{
+ const a=document.createElement('a');a.download='SIGMA-Good-Morning-'+todayKey()+'.png';a.href=canvas.toDataURL('image/png');a.click();
+ statusEl.textContent='Greeting image downloaded.';
+});
+document.getElementById('shareBtn').addEventListener('click',async()=>{
+ statusEl.textContent='';
+ try{
+  const file=await fileFromCanvas();
+  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+   await navigator.share({title:'SIGMA SIX Good Morning',text:'Good Morning! 🌞 Have a positive and wonderful day.',files:[file]});
+   statusEl.textContent='Share menu opened. Choose WhatsApp to send the image.';
+  }else{
+   const a=document.createElement('a');a.download='SIGMA-Good-Morning-'+todayKey()+'.jpg';a.href=canvas.toDataURL('image/jpeg',.94);a.click();
+   const msg=encodeURIComponent('Good Morning! 🌞 Have a positive and wonderful day.\\nSIGMA SIX');
+   window.open('https://wa.me/?text='+msg,'_blank','noopener');
+   statusEl.textContent='Image downloaded. Attach it in WhatsApp.';
+  }
+ }catch(e){if(e.name!=='AbortError')statusEl.textContent='Share was not completed. Please download the image and attach it in WhatsApp.'}
+});
+document.getElementById('newBtn').addEventListener('click',()=>{draw();statusEl.textContent='Today’s greeting refreshed.'});
+draw();
+</script>
+</body>
+</html>
