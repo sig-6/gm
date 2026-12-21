@@ -10,164 +10,296 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Great+Vibes&family=Noto+Sans+Devanagari:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
   body{min-height:100vh;background:#f6f7f9;color:#111827;font-family:'Plus Jakarta Sans','Noto Sans Devanagari',system-ui,sans-serif;line-height:1.5}
   header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e5e7eb}
-  .hbar{max-width:1200px;margin:0 auto;padding:0 16px;height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .hbar{max-width:1280px;margin:0 auto;padding:0 16px;height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px}
   .brand{font-size:17px;font-weight:700;color:#111827;text-decoration:none;white-space:nowrap}
+  .hnav{display:none;align-items:center;gap:22px}
+  .hnav a{font-size:14px;font-weight:500;color:#475569;text-decoration:none;white-space:nowrap}
+  .hnav a:hover{color:#0f172a}
+  @media(min-width:768px){.hnav{display:flex}}
   .btn-top{min-height:40px;padding:8px 16px;border:0;border-radius:10px;background:#b45309;color:#fff;font:600 13.5px 'Plus Jakarta Sans',sans-serif;cursor:pointer;white-space:nowrap}
   .btn-top:hover{background:#92400e}
-  main{max-width:1200px;margin:0 auto;padding:24px 16px 40px;display:grid;grid-template-columns:1fr;gap:24px}
-  @media(min-width:960px){main{grid-template-columns:7fr 5fr;align-items:start;gap:32px;padding:36px 24px 56px}}
+
+  .container{max-width:1280px;margin:0 auto;padding:24px 16px 48px}
+  @media(min-width:960px){.container{padding:36px 24px 64px}}
+  .studio-grid{display:grid;grid-template-columns:1fr;gap:24px}
+  @media(min-width:960px){.studio-grid{grid-template-columns:7fr 5fr;align-items:start;gap:32px}}
+
   .stage-card,.panel{background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:18px}
   @media(min-width:640px){.stage-card,.panel{padding:24px}}
   .canvas-frame{width:100%;margin:0 auto;overflow:hidden;border-radius:12px;background:#e5e7eb}
   .canvas-frame.p1{max-width:440px;aspect-ratio:2/3}
   .canvas-frame.p2{max-width:100%;aspect-ratio:16/9}
   canvas{display:block;width:100%;height:100%}
-  .meta{margin-top:12px;text-align:center;font-size:12px;color:#64748b;font-variant-numeric:tabular-nums}
+  .meta{margin-top:14px;text-align:center;font-size:12px;color:#64748b;font-variant-numeric:tabular-nums}
+
   .actions{margin-top:16px;display:grid;grid-template-columns:1fr;gap:10px}
   @media(min-width:520px){.actions{grid-template-columns:1fr 1fr 1fr}}
-  .btn{min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid transparent;font:600 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:background .15s}
+  .btn{min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid transparent;font:600 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:background .15s;white-space:nowrap}
   .btn-wa{background:#047857;color:#fff}.btn-wa:hover{background:#065f46}
   .btn-dl{background:#b45309;color:#fff}.btn-dl:hover{background:#92400e}
   .btn-cp{background:#fff;border-color:#cbd5e1;color:#1e293b}.btn-cp:hover{background:#f8fafc}
   .status{margin-top:10px;text-align:center;font-size:12px;color:#64748b;min-height:18px}
   .status.ok{color:#065f46;font-weight:600}.status.err{color:#b91c1c;font-weight:600}
+
   .panel{display:flex;flex-direction:column;gap:18px}
   .label{font-size:12px;font-weight:600;color:#64748b;display:block;margin-bottom:6px}
+  .field-label{font-size:11.5px;color:#475569;display:block;margin-bottom:4px}
   .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#f1f5f9;border-radius:12px}
-  .seg button{min-height:42px;border:0;border-radius:9px;background:transparent;font:600 13.5px 'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;color:#475569;cursor:pointer}
+  .seg button{min-height:42px;border:0;border-radius:9px;background:transparent;font:600 13.5px 'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;color:#475569;cursor:pointer;white-space:nowrap}
   .seg button.active{background:#fff;color:#0f172a;box-shadow:0 1px 3px rgba(0,0,0,.08)}
   .hr{border:0;border-top:1px solid #f1f5f9}
   .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .row-gap{display:flex;align-items:center;gap:8px}
-  .btn-sm{min-height:40px;padding:6px 12px;border-radius:9px;border:1px solid #e2e8f0;background:#fff;color:#334155;font:500 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer;flex:1}
+  .btn-sm{min-height:40px;padding:6px 12px;border-radius:9px;border:1px solid #e2e8f0;background:#fff;color:#334155;font:500 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer;flex:1;white-space:nowrap}
   .btn-sm:hover{background:#f8fafc}
   .btn-sm.active{border-color:#b45309;background:#fffbeb;color:#92400e;font-weight:600}
   .btn-icon{min-height:40px;min-width:40px;padding:0;border-radius:9px;border:1px solid #e2e8f0;background:#fff;color:#334155;cursor:pointer;font-weight:700}
+  .btn-icon:hover{background:#f8fafc}
   input[type=text],textarea{width:100%;min-height:40px;padding:8px 12px;border-radius:9px;border:1px solid #e2e8f0;background:#f8fafc;color:#0f172a;font:500 13.5px 'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif}
   input[type=text]:focus,textarea:focus{outline:none;border-color:#b45309;background:#fff}
-  textarea{resize:vertical;min-height:76px}
+  textarea{resize:vertical;min-height:74px}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .chk{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#334155;cursor:pointer}
-  .chk input{width:16px;height:16px;accent-color:#b45309}
+  .stack{display:flex;flex-direction:column;gap:8px}
+  .chk{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;color:#334155;cursor:pointer;min-height:30px}
+  .chk-inline{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:#334155;cursor:pointer}
+  .chk input,.chk-inline input{width:16px;height:16px;accent-color:#b45309;cursor:pointer}
   .hidden{display:none!important}
-  .avatar-prev{width:46px;height:46px;border-radius:50%;border:2px solid #d97706;overflow:hidden;background:#f1f5f9;flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-weight:700}
+  .avatar-prev{width:48px;height:48px;border-radius:50%;border:2px solid #d97706;overflow:hidden;background:#f1f5f9;flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#64748b;font:700 20px Georgia,serif}
   .avatar-prev img{width:100%;height:100%;object-fit:cover;object-position:top}
-  footer{border-top:1px solid #e5e7eb;background:#fff;padding:22px 16px;text-align:center;font-size:12px;color:#64748b}
+  .details-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;background:0;border:0;padding:4px 0;font:600 12px 'Plus Jakarta Sans',sans-serif;color:#475569;cursor:pointer}
+  .details-toggle:hover{color:#0f172a}
+  .btn-reset{background:0;border:0;color:#64748b;font:500 12px 'Plus Jakarta Sans',sans-serif;cursor:pointer;padding:4px 0;text-align:left}
+  .btn-reset:hover{color:#0f172a;text-decoration:underline}
+
+  /* Quotes Library */
+  .lib{margin-top:48px;padding-top:36px;border-top:1px solid #e5e7eb}
+  .lib-head{display:flex;flex-direction:column;gap:14px;margin-bottom:20px}
+  @media(min-width:640px){.lib-head{flex-direction:row;align-items:flex-end;justify-content:space-between}}
+  .lib h2{font-size:22px;font-weight:700;letter-spacing:-0.01em;color:#0f172a}
+  .lib-sub{font-size:13.5px;color:#475569;margin-top:2px}
+  .quotes-grid{display:grid;grid-template-columns:1fr;border-top:1px solid #e5e7eb}
+  @media(min-width:768px){.quotes-grid{grid-template-columns:1fr 1fr;column-gap:28px}}
+  @media(min-width:1100px){.quotes-grid{grid-template-columns:1fr 1fr 1fr}}
+  .q-item{display:flex;align-items:flex-start;gap:12px;padding:15px 4px;border:0;border-bottom:1px solid #e5e7eb;background:transparent;text-align:left;cursor:pointer;color:#334155;font:500 13.5px/1.55 'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;width:100%}
+  .q-item:hover{color:#0f172a}
+  .q-num{font-size:11.5px;font-weight:700;color:#94a3b8;font-variant-numeric:tabular-nums;margin-top:2px;width:22px;flex:0 0 auto}
+  .q-item.selected .q-num{color:#b45309}
+  .q-item.selected .q-txt{color:#0f172a;font-weight:600}
+  .q-hi{color:#0f172a;font-weight:600}
+
+  footer{border-top:1px solid #e5e7eb;background:#fff;margin-top:48px}
+  .fbar{max-width:1280px;margin:0 auto;padding:24px 16px;display:flex;flex-direction:column;gap:8px;font-size:12px;color:#64748b}
+  @media(min-width:640px){.fbar{flex-direction:row;align-items:center;justify-content:space-between;padding:26px 24px}}
+  .fbrand{font-size:14px;font-weight:700;color:#0f172a}
+
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 <header>
   <div class="hbar">
     <a class="brand" href="#studio">Sigma Six Studio</a>
+    <nav class="hnav" aria-label="Navigation">
+      <a href="#studio">Studio</a>
+      <a href="#quotes-library" id="navHi">Hindi Quotes</a>
+      <a href="#quotes-library" id="navEn">English Quotes</a>
+    </nav>
     <button type="button" class="btn-top" id="btnDownloadTop">Download HD</button>
   </div>
 </header>
 
-<main id="studio">
-  <section>
-    <div class="stage-card">
-      <div class="canvas-frame p1" id="frame">
-        <canvas id="posterCanvas" aria-label="Good Morning poster preview"></canvas>
+<main class="container" id="studio">
+  <div class="studio-grid">
+    <section aria-label="Poster preview">
+      <div class="stage-card">
+        <div class="canvas-frame p1" id="frame">
+          <canvas id="posterCanvas" aria-label="Good Morning poster preview"></canvas>
+        </div>
+        <div class="meta" id="metaLine">1080 × 1620 px · 2:3 Portrait · PNG · Asia/Kolkata</div>
       </div>
-      <div class="meta" id="metaLine">1080 × 1620 px · 2:3 Portrait · PNG · Asia/Kolkata</div>
-    </div>
 
-    <div class="actions">
-      <button type="button" class="btn btn-wa" id="btnShare">WhatsApp Share</button>
-      <button type="button" class="btn btn-dl" id="btnDownload">Download HD</button>
-      <button type="button" class="btn btn-cp" id="btnCopy">Copy Caption</button>
+      <div class="actions">
+        <button type="button" class="btn btn-wa" id="btnShare">WhatsApp Share</button>
+        <button type="button" class="btn btn-dl" id="btnDownload">Download HD</button>
+        <button type="button" class="btn btn-cp" id="btnCopy">Copy Caption</button>
+      </div>
+      <p class="status" id="status" aria-live="polite">Ready to export in full HD.</p>
+    </section>
+
+    <aside class="panel" aria-label="Customize poster">
+      <div>
+        <span class="label">Poster format</span>
+        <div class="seg" role="tablist" aria-label="Poster orientation">
+          <button type="button" role="tab" id="tabP1" class="active" aria-selected="true">Portrait · हिंदी</button>
+          <button type="button" role="tab" id="tabP2" aria-selected="false">Landscape · English</button>
+        </div>
+      </div>
+
+      <hr class="hr">
+
+      <div>
+        <span class="label">Background scene</span>
+        <div class="grid2" id="bgButtons"></div>
+        <div class="row-gap" style="margin-top:8px">
+          <input type="file" id="bgUpload" accept="image/*" class="hidden">
+          <button type="button" class="btn-sm" id="btnBgUpload">Upload own photo</button>
+          <button type="button" class="btn-icon hidden" id="btnBgClear" aria-label="Remove custom background">✕</button>
+        </div>
+      </div>
+
+      <hr class="hr">
+
+      <div>
+        <div class="row">
+          <span class="label" style="margin:0">Sender photo (optional)</span>
+          <label class="chk-inline">
+            <input type="checkbox" id="chkShowPhoto"> <span id="photoStateText">Hidden</span>
+          </label>
+        </div>
+        <div id="photoControls" class="hidden stack" style="margin-top:10px">
+          <div class="row-gap">
+            <div class="avatar-prev" id="avatarPrev">Σ</div>
+            <input type="file" id="photoUpload" accept="image/*" class="hidden">
+            <button type="button" class="btn-sm" id="btnPhotoUpload">Upload photo</button>
+            <button type="button" class="btn-icon hidden" id="btnPhotoClear" aria-label="Remove sender photo">✕</button>
+          </div>
+          <div class="grid2">
+            <div>
+              <label class="field-label" for="senderName">Your name</label>
+              <input type="text" id="senderName" placeholder="e.g. Rajesh Sharma">
+            </div>
+            <div>
+              <label class="field-label" for="senderRole">Role / city</label>
+              <input type="text" id="senderRole" placeholder="e.g. Founder & CEO">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="hr">
+
+      <div>
+        <div class="row" style="margin-bottom:8px">
+          <span class="label" style="margin:0" id="quoteLabel">Daily wish (Hindi)</span>
+          <span id="quoteCounter" style="font-size:12px;color:#64748b;font-variant-numeric:tabular-nums">01 / 15</span>
+        </div>
+        <div class="row-gap" style="margin-bottom:10px">
+          <button type="button" class="btn-icon" id="btnPrev" aria-label="Previous quote">‹</button>
+          <button type="button" class="btn-sm" id="btnToday">Today’s wish</button>
+          <button type="button" class="btn-icon" id="btnNext" aria-label="Next quote">›</button>
+        </div>
+        <div id="hiInputs" class="stack" lang="hi">
+          <div>
+            <label class="field-label" for="hiLead">Opening line</label>
+            <input type="text" id="hiLead">
+          </div>
+          <div>
+            <label class="field-label" for="hiHighlight">Highlighted line (gold)</label>
+            <input type="text" id="hiHighlight">
+          </div>
+        </div>
+        <div id="enInputs" class="hidden" lang="en">
+          <label class="field-label" for="enQuote">Message text</label>
+          <textarea id="enQuote"></textarea>
+        </div>
+      </div>
+
+      <hr class="hr">
+
+      <div class="stack">
+        <span class="label" style="margin:0">Display options</span>
+        <label class="chk"><span>Show today’s date (IST)</span><input type="checkbox" id="chkShowDate" checked></label>
+        <label class="chk" id="cupLogoRow"><span>Print emblem on tea mug</span><input type="checkbox" id="chkCupLogo" checked></label>
+      </div>
+
+      <hr class="hr">
+
+      <div>
+        <button type="button" class="details-toggle" id="btnBrandToggle" aria-expanded="false">
+          <span>Brand &amp; sender details</span>
+          <span id="brandArrow">▾</span>
+        </button>
+        <div id="brandFields" class="hidden stack" style="margin-top:10px">
+          <div>
+            <label class="field-label" for="brandName">Brand name</label>
+            <input type="text" id="brandName" value="SIGMA SIX">
+          </div>
+          <div id="brandP1Fields" class="stack">
+            <div>
+              <label class="field-label" for="greetingSubHi">Greeting subline (Hindi)</label>
+              <input type="text" id="greetingSubHi" value="आपका दिन मधुर और मंगलमय हो।">
+            </div>
+            <div>
+              <label class="field-label" for="brandKicker">Footer kicker</label>
+              <input type="text" id="brandKicker" value="GLOBAL BUSINESS">
+            </div>
+            <div>
+              <label class="field-label" for="brandTagline">Tagline</label>
+              <input type="text" id="brandTagline" value="DREAM BIG · THINK BIG · GROW TOGETHER">
+            </div>
+          </div>
+          <div id="brandP2Fields" class="hidden stack">
+            <div>
+              <label class="field-label" for="landscapeSub">Audience word</label>
+              <input type="text" id="landscapeSub" value="Friends">
+            </div>
+            <div>
+              <label class="field-label" for="landscapeTagline">Logo subtitle</label>
+              <input type="text" id="landscapeTagline" value="Utility Token · Community Power">
+            </div>
+            <div>
+              <label class="field-label" for="signLine1">Wooden plaque lines</label>
+              <div class="stack">
+                <input type="text" id="signLine1" value="New Day">
+                <input type="text" id="signLine2" value="New Opportunities">
+                <input type="text" id="signLine3" value="New Success">
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="fromLine">Sender line</label>
+              <input type="text" id="fromLine" value="From: Sigma Six Founder & CEO">
+            </div>
+            <div>
+              <label class="field-label" for="fromSubline">Sender tagline</label>
+              <input type="text" id="fromSubline" value="Together for a Better Tomorrow">
+            </div>
+          </div>
+          <button type="button" class="btn-reset" id="btnReset">↺ Reset defaults</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="lib" id="quotes-library" aria-labelledby="libHeading">
+    <div class="lib-head">
+      <div>
+        <h2 id="libHeading">Morning quotes library</h2>
+        <p class="lib-sub" id="libSub">Select any wish to apply it directly to the poster.</p>
+      </div>
+      <div class="seg" style="width:240px" role="tablist" aria-label="Quote language">
+        <button type="button" role="tab" id="libTabHi" class="active" aria-selected="true">Hindi · 15</button>
+        <button type="button" role="tab" id="libTabEn" aria-selected="false">English · 15</button>
+      </div>
     </div>
-    <p class="status" id="status" aria-live="polite">Ready to export in full HD.</p>
+    <div class="quotes-grid" id="quotesGrid"></div>
   </section>
-
-  <aside class="panel" aria-label="Customize poster">
-    <div>
-      <span class="label">Poster format</span>
-      <div class="seg" role="tablist">
-        <button type="button" role="tab" id="tabP1" class="active" aria-selected="true">Portrait · हिंदी</button>
-        <button type="button" role="tab" id="tabP2" aria-selected="false">Landscape · English</button>
-      </div>
-    </div>
-
-    <hr class="hr">
-
-    <div>
-      <span class="label">Background scene</span>
-      <div class="grid2" id="bgButtons"></div>
-      <div class="row-gap" style="margin-top:8px">
-        <input type="file" id="bgUpload" accept="image/*" class="hidden">
-        <button type="button" class="btn-sm" id="btnBgUpload">Upload own photo</button>
-        <button type="button" class="btn-icon hidden" id="btnBgClear" title="Remove custom background">✕</button>
-      </div>
-    </div>
-
-    <hr class="hr">
-
-    <div>
-      <div class="row">
-        <span class="label" style="margin:0">Sender photo (optional)</span>
-        <label class="chk" style="font-size:12px">
-          <input type="checkbox" id="chkShowPhoto"> Show slot
-        </label>
-      </div>
-      <div id="photoControls" class="hidden" style="margin-top:10px;display:flex;flex-direction:column;gap:10px">
-        <div class="row-gap">
-          <div class="avatar-prev" id="avatarPrev">Σ</div>
-          <input type="file" id="photoUpload" accept="image/*" class="hidden">
-          <button type="button" class="btn-sm" id="btnPhotoUpload">Upload photo</button>
-          <button type="button" class="btn-icon hidden" id="btnPhotoClear" title="Remove photo">✕</button>
-        </div>
-        <div class="grid2">
-          <input type="text" id="senderName" placeholder="Your name">
-          <input type="text" id="senderRole" placeholder="Role / city">
-        </div>
-      </div>
-    </div>
-
-    <hr class="hr">
-
-    <div>
-      <div class="row" style="margin-bottom:8px">
-        <span class="label" style="margin:0" id="quoteLabel">Daily wish (Hindi)</span>
-        <span id="quoteCounter" style="font-size:12px;color:#64748b;font-variant-numeric:tabular-nums">01 / 15</span>
-      </div>
-      <div class="row-gap" style="margin-bottom:10px">
-        <button type="button" class="btn-icon" id="btnPrev" aria-label="Previous quote">‹</button>
-        <button type="button" class="btn-sm" id="btnToday">Today’s wish</button>
-        <button type="button" class="btn-icon" id="btnNext" aria-label="Next quote">›</button>
-      </div>
-      <div id="hiInputs" style="display:flex;flex-direction:column;gap:8px">
-        <input type="text" id="hiLead" placeholder="Opening line">
-        <input type="text" id="hiHighlight" placeholder="Highlighted gold line">
-      </div>
-      <div id="enInputs" class="hidden">
-        <textarea id="enQuote" placeholder="English morning message"></textarea>
-      </div>
-    </div>
-
-    <hr class="hr">
-
-    <div style="display:flex;flex-direction:column;gap:8px">
-      <label class="chk"><input type="checkbox" id="chkShowDate" checked> Show today’s date (IST)</label>
-      <label class="chk" id="cupLogoRow"><input type="checkbox" id="chkCupLogo" checked> Print emblem on tea mug</label>
-    </div>
-
-    <hr class="hr">
-
-    <div class="grid2">
-      <input type="text" id="brandName" value="SIGMA SIX" placeholder="Brand name">
-      <input type="text" id="brandKicker" value="GLOBAL BUSINESS" placeholder="Footer kicker">
-    </div>
-    <input type="text" id="brandTagline" value="DREAM BIG · THINK BIG · GROW TOGETHER" placeholder="Tagline">
-    <input type="text" id="fromLine" value="From: Sigma Six Founder & CEO" placeholder="Landscape sender line">
-  </aside>
 </main>
 
-<footer>Sigma Six Good Morning Studio · HD offline canvas export</footer>
+<footer>
+  <div class="fbar">
+    <div>
+      <div class="fbrand">Sigma Six Studio</div>
+      <div>HD Good Morning posters · Dream Big · Think Big · Grow Together</div>
+    </div>
+    <div>Local offline HD canvas export</div>
+  </div>
+</footer>
 
 <script>
+const STORAGE_KEY = 'sigma-six-gm-standalone-v1';
 const PORTRAIT_SIZE = { width: 1080, height: 1620 };
 const LANDSCAPE_SIZE = { width: 1600, height: 900 };
 
@@ -215,7 +347,9 @@ const ENGLISH_WISHES = [
 ];
 
 function getIstDateInfo(now = new Date()) {
-  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now);
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).formatToParts(now);
   const get = t => Number((parts.find(p => p.type === t) || {}).value || 0);
   const dayIndex = Math.floor(Date.UTC(get('year'), get('month') - 1, get('day')) / 86400000);
   return {
@@ -228,38 +362,83 @@ function getIstDateInfo(now = new Date()) {
 }
 
 let dateInfo = getIstDateInfo();
-const state = {
-  format: 'p1',
-  bgIdP1: 'tea-sunrise',
-  bgIdP2: 'sunflower-meadow',
-  customBgP1: null,
-  customBgP2: null,
-  showPhoto: false,
-  senderPhotoUrl: null,
-  senderName: '',
-  senderRole: '',
-  hiIdx: dateInfo.hiIdx,
-  enIdx: dateInfo.enIdx,
-  useCustomHi: false,
-  useCustomEn: false,
-  hiLead: HINDI_WISHES[dateInfo.hiIdx].lead,
-  hiHighlight: HINDI_WISHES[dateInfo.hiIdx].highlight,
-  enQuote: ENGLISH_WISHES[dateInfo.enIdx],
-  showDate: true,
-  showCupLogo: true,
-  brandName: 'SIGMA SIX',
-  brandKicker: 'GLOBAL BUSINESS',
-  brandTagline: 'DREAM BIG · THINK BIG · GROW TOGETHER',
-  greetingSubHi: 'आपका दिन मधुर और मंगलमय हो।',
-  landscapeSub: 'Friends',
-  landscapeTagline: 'Utility Token · Community Power',
-  signLines: ['New Day', 'New Opportunities', 'New Success'],
-  fromLine: 'From: Sigma Six Founder & CEO',
-  fromSubline: 'Together for a Better Tomorrow'
-};
 
-const imgCache = new Map();
+function defaultState() {
+  return {
+    format: 'p1',
+    bgIdP1: 'tea-sunrise',
+    bgIdP2: 'sunflower-meadow',
+    customBgP1: null,
+    customBgP2: null,
+    showPhoto: false,
+    senderPhotoUrl: null,
+    senderName: '',
+    senderRole: '',
+    hiIdx: dateInfo.hiIdx,
+    enIdx: dateInfo.enIdx,
+    useCustomHi: false,
+    useCustomEn: false,
+    hiLead: HINDI_WISHES[dateInfo.hiIdx].lead,
+    hiHighlight: HINDI_WISHES[dateInfo.hiIdx].highlight,
+    enQuote: ENGLISH_WISHES[dateInfo.enIdx],
+    showDate: true,
+    showCupLogo: true,
+    brandName: 'SIGMA SIX',
+    brandKicker: 'GLOBAL BUSINESS',
+    brandTagline: 'DREAM BIG · THINK BIG · GROW TOGETHER',
+    greetingSubHi: 'आपका दिन मधुर और मंगलमय हो।',
+    landscapeSub: 'Friends',
+    landscapeTagline: 'Utility Token · Community Power',
+    signLine1: 'New Day',
+    signLine2: 'New Opportunities',
+    signLine3: 'New Success',
+    fromLine: 'From: Sigma Six Founder & CEO',
+    fromSubline: 'Together for a Better Tomorrow'
+  };
+}
+
+function loadState() {
+  const base = defaultState();
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (saved && typeof saved === 'object') {
+      return Object.assign({}, base, saved, { customBgP1: null, customBgP2: null, senderPhotoUrl: null });
+    }
+  } catch {}
+  return base;
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      format: state.format,
+      bgIdP1: state.bgIdP1,
+      bgIdP2: state.bgIdP2,
+      showPhoto: state.showPhoto,
+      senderName: state.senderName,
+      senderRole: state.senderRole,
+      showDate: state.showDate,
+      showCupLogo: state.showCupLogo,
+      brandName: state.brandName,
+      brandKicker: state.brandKicker,
+      brandTagline: state.brandTagline,
+      greetingSubHi: state.greetingSubHi,
+      landscapeSub: state.landscapeSub,
+      landscapeTagline: state.landscapeTagline,
+      signLine1: state.signLine1,
+      signLine2: state.signLine2,
+      signLine3: state.signLine3,
+      fromLine: state.fromLine,
+      fromSubline: state.fromSubline
+    }));
+  } catch {}
+}
+
+let state = loadState();
+let libLang = state.format === 'p1' ? 'hi' : 'en';
 let cachedBlob = null;
+let renderToken = 0;
+const imgCache = new Map();
 const canvas = document.getElementById('posterCanvas');
 const statusEl = document.getElementById('status');
 
@@ -272,9 +451,10 @@ function loadImage(src) {
   if (imgCache.has(src)) return Promise.resolve(imgCache.get(src));
   return new Promise((res, rej) => {
     const img = new Image();
+    img.decoding = 'async';
     if (/^https?:\/\//i.test(src) && !src.startsWith(location.origin)) img.crossOrigin = 'anonymous';
     img.onload = () => { imgCache.set(src, img); res(img); };
-    img.onerror = () => rej(new Error('Image load failed'));
+    img.onerror = () => rej(new Error('Image failed: ' + src));
     img.src = src;
   });
 }
@@ -345,6 +525,16 @@ function drawSmile(ctx, cx, cy, r, color) {
   ctx.restore();
 }
 
+function drawFlourish(ctx, x, y, len, dir, strokeColor, dotColor) {
+  ctx.save();
+  ctx.strokeStyle = strokeColor; ctx.fillStyle = dotColor; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+  const endX = dir === 'right' ? x + len : x - len;
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(endX, y); ctx.stroke();
+  const tx = dir === 'right' ? x + len + 16 : x - len - 16;
+  ctx.beginPath(); ctx.moveTo(tx, y - 8); ctx.lineTo(tx + 8, y); ctx.lineTo(tx, y + 8); ctx.lineTo(tx - 8, y); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
 function drawMedallion(ctx, cx, cy, r, photoImg, showPhoto) {
   ctx.save();
   ctx.beginPath(); ctx.arc(cx, cy, r + 4, 0, Math.PI * 2);
@@ -376,11 +566,13 @@ function drawMedallion(ctx, cx, cy, r, photoImg, showPhoto) {
 
 function getActiveBg() {
   if (state.format === 'p1') {
-    if (state.customBgP1) return { src: state.customBgP1, hasCup: false, cupPos: { x: 0.422, y: 0.794 }, mood: 'warm' };
-    return BG_PRESETS.find(b => b.id === state.bgIdP1) || BG_PRESETS[0];
+    if (state.customBgP1) return { src: state.customBgP1, hasCup: false, cupPos: { x: 0.422, y: 0.794 }, mood: 'warm', isCustom: true };
+    const p = BG_PRESETS.find(b => b.id === state.bgIdP1) || BG_PRESETS[0];
+    return Object.assign({}, p, { isCustom: false });
   }
-  if (state.customBgP2) return { src: state.customBgP2, hasCup: false, cupPos: { x: 0.422, y: 0.794 }, mood: 'bright' };
-  return BG_PRESETS.find(b => b.id === state.bgIdP2) || BG_PRESETS[2];
+  if (state.customBgP2) return { src: state.customBgP2, hasCup: false, cupPos: { x: 0.422, y: 0.794 }, mood: 'bright', isCustom: true };
+  const p = BG_PRESETS.find(b => b.id === state.bgIdP2) || BG_PRESETS[2];
+  return Object.assign({}, p, { isCustom: false });
 }
 
 function drawPortrait(ctx, bgImg, photoImg, bg) {
@@ -400,11 +592,12 @@ function drawPortrait(ctx, bgImg, photoImg, bg) {
   bs.addColorStop(0, 'rgba(12,6,24,0)'); bs.addColorStop(1, 'rgba(12,6,24,.62)');
   ctx.fillStyle = bs; ctx.fillRect(0, H * 0.8, W, H * 0.2);
 
-  // Fixed & curved porcelain mug logo
+  // Curved ceramic-printed Sigma Six cup logo
   if (bg.hasCup && state.showCupLogo) {
     const cupText = (state.brandName.trim().slice(0, 12) || 'SIGMA SIX').toUpperCase();
     ctx.save();
     ctx.translate(W * bg.cupPos.x, H * bg.cupPos.y);
+    ctx.rotate(0);
     ctx.globalCompositeOperation = 'multiply';
     ctx.globalAlpha = 0.84;
     ctx.strokeStyle = '#3b0e64'; ctx.lineWidth = 2.6;
@@ -468,19 +661,25 @@ function drawPortrait(ctx, bgImg, photoImg, bg) {
   ctx.save();
   ctx.font = '900 100px "Noto Sans Devanagari",sans-serif';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const hw = ctx.measureText('सुप्रभात').width;
+  drawFlourish(ctx, W / 2 - hw / 2 - 44, hindiY, 88, 'left', 'rgba(248,220,144,.92)', '#ffd966');
+  drawFlourish(ctx, W / 2 + hw / 2 + 44, hindiY, 88, 'right', 'rgba(248,220,144,.92)', '#ffd966');
   ctx.shadowColor = 'rgba(8,10,28,.78)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
   ctx.fillStyle = '#fff9e6'; ctx.fillText('सुप्रभात', W / 2, hindiY);
   ctx.restore();
 
-  const sy = hindiY + 90;
-  ctx.save();
-  ctx.font = '600 30px "Noto Sans Devanagari",sans-serif';
-  const sw = Math.min(W - 180, ctx.measureText(state.greetingSubHi).width + 58);
-  rr(ctx, W / 2 - sw / 2, sy - 28, sw, 56, 28);
-  ctx.fillStyle = 'rgba(255,250,236,.92)'; ctx.fill();
-  ctx.fillStyle = '#24103e'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(state.greetingSubHi, W / 2, sy + 1, sw - 40);
-  ctx.restore();
+  if (state.greetingSubHi.trim()) {
+    const sy = hindiY + 90;
+    ctx.save();
+    ctx.font = '600 30px "Noto Sans Devanagari",sans-serif';
+    const sw = Math.min(W - 180, ctx.measureText(state.greetingSubHi).width + 58);
+    rr(ctx, W / 2 - sw / 2, sy - 28, sw, 56, 28);
+    ctx.fillStyle = 'rgba(255,250,236,.92)'; ctx.shadowColor = 'rgba(0,0,0,.22)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 5; ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.fillStyle = '#24103e'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(state.greetingSubHi, W / 2, sy + 1, sw - 40);
+    ctx.restore();
+  }
 
   const wish = state.useCustomHi ? { lead: state.hiLead, highlight: state.hiHighlight } : HINDI_WISHES[state.hiIdx];
   const isCenter = bg.mood === 'cool';
@@ -497,7 +696,7 @@ function drawPortrait(ctx, bgImg, photoImg, bg) {
   ctx.fillStyle = 'rgba(14,10,32,.44)'; ctx.fill();
   ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(246,214,134,.34)'; ctx.stroke();
   ctx.textAlign = isCenter ? 'center' : 'right'; ctx.textBaseline = 'top';
-  ctx.shadowColor = 'rgba(0,0,0,.72)'; ctx.shadowBlur = 12;
+  ctx.shadowColor = 'rgba(0,0,0,.72)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 2;
   let cy = by + 28;
   const ax = isCenter ? bx + bw / 2 : bx + bw - 30;
   ctx.font = '700 38px "Noto Sans Devanagari",sans-serif'; ctx.fillStyle = '#fff';
@@ -506,7 +705,7 @@ function drawPortrait(ctx, bgImg, photoImg, bg) {
   l2.forEach(t => { ctx.fillText(t, ax, cy); cy += 60; });
   ctx.restore();
 
-  // Upgraded Double-Gold Luxury Footer (clears mug saucer)
+  // Upgraded Double-Gold Luxury Footer (clears entire mug saucer)
   const fw = W - 88, fh = 154, fx = (W - fw) / 2, fy = H - fh - 22;
   ctx.save();
   rr(ctx, fx, fy, fw, fh, 28);
@@ -514,24 +713,32 @@ function drawPortrait(ctx, bgImg, photoImg, bg) {
   fg.addColorStop(0, 'rgba(20,12,42,.94)'); fg.addColorStop(0.55, 'rgba(38,13,68,.96)'); fg.addColorStop(1, 'rgba(18,14,44,.96)');
   ctx.fillStyle = fg; ctx.shadowColor = 'rgba(0,0,0,.52)'; ctx.shadowBlur = 28; ctx.shadowOffsetY = 10; ctx.fill();
   ctx.shadowColor = 'transparent';
-  ctx.lineWidth = 3; ctx.strokeStyle = '#f3cf78'; ctx.stroke();
+  const sh = ctx.createLinearGradient(fx, fy, fx, fy + 34);
+  sh.addColorStop(0, 'rgba(255,240,198,.16)'); sh.addColorStop(1, 'rgba(255,240,198,0)');
+  rr(ctx, fx + 2, fy + 2, fw - 4, fh - 4, 26); ctx.fillStyle = sh; ctx.fill();
+  rr(ctx, fx, fy, fw, fh, 28); ctx.lineWidth = 3; ctx.strokeStyle = '#f3cf78'; ctx.stroke();
   rr(ctx, fx + 8, fy + 8, fw - 16, fh - 16, 21); ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(243,207,120,.35)'; ctx.stroke();
   drawMedallion(ctx, fx + 86, fy + fh / 2, 52, photoImg, state.showPhoto);
-  ctx.fillStyle = 'rgba(243,207,120,.55)'; ctx.fillRect(fx + 166, fy + 26, 1.8, fh - 52);
+  const dg = ctx.createLinearGradient(fx + 166, fy + 28, fx + 166, fy + fh - 28);
+  dg.addColorStop(0, 'rgba(243,207,120,0)'); dg.addColorStop(0.5, 'rgba(243,207,120,.65)'); dg.addColorStop(1, 'rgba(243,207,120,0)');
+  ctx.fillStyle = dg; ctx.fillRect(fx + 166, fy + 26, 1.8, fh - 52);
+
   const tx = fx + 194, maxTW = fx + fw - 36 - tx;
   ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
   const sName = state.senderName.trim(), sRole = state.senderRole.trim();
+  const bgText = ctx.createLinearGradient(0, fy + 62, 0, fy + 116);
+  bgText.addColorStop(0, '#fff4c4'); bgText.addColorStop(1, '#e2ac3b');
   if (state.showPhoto && (sName || sRole)) {
     ctx.font = '700 22px "Poppins",sans-serif'; ctx.fillStyle = '#fff5d8';
     ctx.fillText([sName, sRole].filter(Boolean).join(' · '), tx, fy + 44, maxTW);
-    ctx.font = '900 54px "Poppins",sans-serif'; ctx.fillStyle = '#f7d270';
+    ctx.font = '900 54px "Poppins",sans-serif'; ctx.fillStyle = bgText;
     ctx.fillText(state.brandName.toUpperCase(), tx, fy + 90, maxTW);
     ctx.font = '600 16px "Poppins",sans-serif'; ctx.fillStyle = 'rgba(244,232,248,.88)';
     ctx.fillText(state.brandTagline.toUpperCase(), tx, fy + 128, maxTW);
   } else {
     ctx.font = '700 19px "Poppins",sans-serif'; ctx.fillStyle = '#fae1a2';
     drawSpaced(ctx, state.brandKicker.toUpperCase(), tx, fy + 40, 3.6, 'left');
-    ctx.font = '900 58px "Poppins",sans-serif'; ctx.fillStyle = '#f7d270';
+    ctx.font = '900 58px "Poppins",sans-serif'; ctx.fillStyle = bgText;
     ctx.fillText(state.brandName.toUpperCase(), tx, fy + 86, maxTW);
     ctx.font = '600 16px "Poppins",sans-serif'; ctx.fillStyle = 'rgba(245,235,248,.9)';
     ctx.fillText(state.brandTagline.toUpperCase(), tx, fy + 127, maxTW);
@@ -543,35 +750,49 @@ function drawLandscape(ctx, bgImg, photoImg) {
   const { width: W, height: H } = LANDSCAPE_SIZE;
   if (bgImg) drawCover(ctx, bgImg, 0, 0, W, H);
   else {
-    const g = ctx.createLinearGradient(0, 0, w = W, H);
+    const g = ctx.createLinearGradient(0, 0, W, H);
     g.addColorStop(0, '#1689e0'); g.addColorStop(0.5, '#b6e2f9'); g.addColorStop(0.75, '#fff0b2'); g.addColorStop(1, '#3b7e2f');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   }
 
+  const bs = ctx.createLinearGradient(0, H * 0.78, 0, H);
+  bs.addColorStop(0, 'rgba(6,16,18,0)'); bs.addColorStop(1, 'rgba(6,16,18,.45)');
+  ctx.fillStyle = bs; ctx.fillRect(0, H * 0.78, W, H * 0.22);
+
   ctx.save(); ctx.strokeStyle = 'rgba(255,232,166,.75)'; ctx.lineWidth = 3.5; rr(ctx, 20, 20, W - 40, H - 40, 26); ctx.stroke(); ctx.restore();
 
-  // Top-left badge
+  // Top-left brand lockup
   ctx.save();
-  rr(ctx, 48, 44, 430, 88, 44); ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fill();
+  ctx.font = '800 30px "Poppins",sans-serif';
+  const tw = ctx.measureText(state.brandName.toUpperCase()).width;
+  ctx.font = '600 17px "Poppins",sans-serif';
+  const sw = ctx.measureText(state.landscapeTagline).width;
+  const pw = Math.min(470, Math.max(tw, sw) + 124);
+  rr(ctx, 48, 44, pw, 88, 44);
+  ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.shadowColor = 'rgba(10,28,68,.18)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 6; ctx.fill();
+  ctx.shadowColor = 'transparent';
   rr(ctx, 63, 59, 58, 58, 17);
   const hg = ctx.createLinearGradient(63, 59, 121, 117); hg.addColorStop(0, '#7c1fd1'); hg.addColorStop(1, '#4d0c9c');
   ctx.fillStyle = hg; ctx.fill();
   ctx.fillStyle = '#fff'; ctx.font = '700 38px Georgia,serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('Σ', 92, 89);
-  ctx.textAlign = 'left'; ctx.fillStyle = '#0e2559'; ctx.font = '800 29px "Poppins",sans-serif'; ctx.fillText(state.brandName.toUpperCase(), 137, 78, 320);
-  ctx.fillStyle = '#1b5e43'; ctx.font = '600 16px "Poppins",sans-serif'; ctx.fillText(state.landscapeTagline, 137, 105, 320);
+  ctx.textAlign = 'left'; ctx.fillStyle = '#0e2559'; ctx.font = '800 29px "Poppins",sans-serif'; ctx.fillText(state.brandName.toUpperCase(), 137, 78, pw - 110);
+  ctx.fillStyle = '#1b5e43'; ctx.font = '600 16px "Poppins",sans-serif'; ctx.fillText(state.landscapeTagline, 137, 105, pw - 110);
   ctx.restore();
 
-  // Center heading (no hazy sky wash!)
+  // Center heading over crystal-clear sky
   ctx.save();
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.lineWidth = 10; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(255,255,255,.88)';
+  ctx.shadowColor = 'rgba(255,255,255,.96)'; ctx.shadowBlur = 18;
+  ctx.lineWidth = 10; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(255,255,255,.85)';
   ctx.font = '400 140px "Great Vibes",cursive'; ctx.strokeText('Good', W / 2, 134); ctx.fillStyle = '#0b2156'; ctx.fillText('Good', W / 2, 134);
   ctx.font = '400 146px "Great Vibes",cursive'; ctx.strokeText('Morning', W / 2, 252); ctx.fillStyle = '#0c782a'; ctx.fillText('Morning', W / 2, 252);
+  ctx.shadowColor = 'transparent';
   ctx.fillStyle = '#f5b800'; rr(ctx, W / 2 - 150, 322, 300, 8, 4); ctx.fill();
+  const fl = state.landscapeSub.trim() || 'Friends';
   ctx.font = '700 66px "Caveat",cursive';
-  const fw = ctx.measureText(state.landscapeSub).width;
+  const fw = ctx.measureText(fl).width;
   ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(255,255,255,.9)';
-  ctx.strokeText(state.landscapeSub, W / 2 - 24, 378); ctx.fillStyle = '#0b2156'; ctx.fillText(state.landscapeSub, W / 2 - 24, 378);
+  ctx.strokeText(fl, W / 2 - 24, 378); ctx.fillStyle = '#0b2156'; ctx.fillText(fl, W / 2 - 24, 378);
   drawSmile(ctx, W / 2 + fw / 2 + 12, 377, 22, '#0b2156');
   ctx.restore();
 
@@ -581,38 +802,51 @@ function drawLandscape(ctx, bgImg, photoImg) {
   ctx.font = '700 36px "Caveat",cursive';
   const ql = wrap(ctx, `“${qRaw}”`, 394).slice(0, 5);
   rr(ctx, W - 478, 50, 430, 38 + ql.length * 44, 20);
-  ctx.fillStyle = 'rgba(255,255,255,.74)'; ctx.fill();
-  ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,.72)'; ctx.fill();
+  ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.stroke();
   ctx.fillStyle = '#0b1e4d'; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
   ql.forEach((t, i) => ctx.fillText(t, W - 68, 72 + i * 44));
   ctx.restore();
 
-  // Wood plaque
-  ctx.save();
-  ctx.translate(W / 2, 558); ctx.rotate(-0.018);
-  rr(ctx, -176, -84, 352, 168, 18);
-  const wg = ctx.createLinearGradient(0, -84, 0, 84);
-  wg.addColorStop(0, '#8d5022'); wg.addColorStop(0.5, '#733e16'); wg.addColorStop(1, '#542a0b');
-  ctx.fillStyle = wg; ctx.shadowColor = 'rgba(0,0,0,.34)'; ctx.shadowBlur = 22; ctx.fill();
-  ctx.shadowColor = 'transparent'; ctx.lineWidth = 3; ctx.strokeStyle = '#dca25f'; ctx.stroke();
-  ctx.fillStyle = '#fff8e8'; ctx.font = '700 36px "Caveat",cursive'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  state.signLines.forEach((t, i) => ctx.fillText(t, 0, (i - 1) * 42, 308));
-  ctx.restore();
+  // Wooden plaque
+  const signLines = [state.signLine1, state.signLine2, state.signLine3].filter(s => s.trim());
+  if (signLines.length) {
+    ctx.save();
+    ctx.translate(W / 2, 558); ctx.rotate(-0.018);
+    const sW = 352, sH = 42 + signLines.length * 42;
+    rr(ctx, -sW / 2, -sH / 2, sW, sH, 18);
+    const wg = ctx.createLinearGradient(0, -sH / 2, 0, sH / 2);
+    wg.addColorStop(0, '#8d5022'); wg.addColorStop(0.5, '#733e16'); wg.addColorStop(1, '#542a0b');
+    ctx.fillStyle = wg; ctx.shadowColor = 'rgba(0,0,0,.34)'; ctx.shadowBlur = 22; ctx.shadowOffsetY = 9; ctx.fill();
+    ctx.shadowColor = 'transparent'; ctx.lineWidth = 3; ctx.strokeStyle = '#dca25f'; ctx.stroke();
+    ctx.fillStyle = '#eed097';
+    ctx.beginPath(); ctx.arc(-sW / 2 + 18, -sH / 2 + 18, 4, 0, Math.PI * 2); ctx.arc(sW / 2 - 18, -sH / 2 + 18, 4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff8e8'; ctx.font = '700 36px "Caveat",cursive'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const sy = -((signLines.length - 1) * 42) / 2;
+    signLines.forEach((t, i) => ctx.fillText(t, 0, sy + i * 42, sW - 44));
+    ctx.restore();
+  }
 
-  // Edge-to-edge luxury ribbon footer
+  // Edge-to-edge frosted emerald-navy gold ribbon footer
   const bx = 44, bw = W - 88, bh = 104, by = H - bh - 34;
   ctx.save();
   rr(ctx, bx, by, bw, bh, 24);
   const bg = ctx.createLinearGradient(bx, by, bx + bw, by + bh);
   bg.addColorStop(0, 'rgba(10,26,38,.90)'); bg.addColorStop(0.55, 'rgba(12,34,42,.92)'); bg.addColorStop(1, 'rgba(18,22,46,.92)');
-  ctx.fillStyle = bg; ctx.shadowColor = 'rgba(0,0,0,.42)'; ctx.shadowBlur = 24; ctx.fill();
+  ctx.fillStyle = bg; ctx.shadowColor = 'rgba(0,0,0,.42)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8; ctx.fill();
   ctx.shadowColor = 'transparent';
-  ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(244,209,126,.85)'; ctx.stroke();
+  const bsh = ctx.createLinearGradient(bx, by, bx, by + 26);
+  bsh.addColorStop(0, 'rgba(255,244,204,.14)'); bsh.addColorStop(1, 'rgba(255,244,204,0)');
+  rr(ctx, bx + 2, by + 2, bw - 4, bh - 4, 22); ctx.fillStyle = bsh; ctx.fill();
+  rr(ctx, bx, by, bw, bh, 24); ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(244,209,126,.85)'; ctx.stroke();
   rr(ctx, bx + 6, by + 6, bw - 12, bh - 12, 19); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(244,209,126,.28)'; ctx.stroke();
   if (state.showDate) {
     drawCal(ctx, bx + 34, by + 37, 28, '#fae09c');
     ctx.fillStyle = '#fff5d8'; ctx.font = '700 26px "Poppins",sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     ctx.fillText(dateInfo.dateEn, bx + 76, by + bh / 2 + 1);
+  } else {
+    ctx.fillStyle = '#fae09c'; ctx.font = '800 28px "Poppins",sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    drawSpaced(ctx, state.brandName.toUpperCase(), bx + 36, by + bh / 2 + 1, 3, 'left');
   }
   const ax = bx + bw - 58;
   drawMedallion(ctx, ax, by + bh / 2, 36, photoImg, state.showPhoto);
@@ -622,10 +856,14 @@ function drawLandscape(ctx, bgImg, photoImg) {
   ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
   ctx.fillStyle = '#fff6d8'; ctx.font = '700 24px "Poppins",sans-serif'; ctx.fillText(line1, ax - 60, by + 38, 660);
   ctx.fillStyle = '#f2cc70'; ctx.font = '600 18px "Poppins",sans-serif'; ctx.fillText(`— ${line2} —`, ax - 60, by + 69, 660);
+  if (state.showDate) {
+    ctx.fillStyle = 'rgba(244,209,126,.35)'; ctx.fillRect(bx + 410, by + 24, 1.5, bh - 48);
+  }
   ctx.restore();
 }
 
 async function render() {
+  const token = ++renderToken;
   const dims = state.format === 'p1' ? PORTRAIT_SIZE : LANDSCAPE_SIZE;
   canvas.width = dims.width; canvas.height = dims.height;
   const ctx = canvas.getContext('2d');
@@ -635,11 +873,15 @@ async function render() {
     state.showPhoto && state.senderPhotoUrl ? loadImage(state.senderPhotoUrl).catch(() => null) : Promise.resolve(null),
     document.fonts ? document.fonts.ready : Promise.resolve()
   ]);
+  if (token !== renderToken) return;
   ctx.clearRect(0, 0, dims.width, dims.height);
   if (state.format === 'p1') drawPortrait(ctx, bgImg, photoImg, bg);
   else drawLandscape(ctx, bgImg, photoImg);
-  canvas.toBlob(b => { cachedBlob = b; }, 'image/png', 1);
-  setStatus(bgImg ? 'Ready to export in full HD.' : 'Background photo not found; showing gradient fallback.', bgImg ? '' : 'err');
+  canvas.toBlob(b => { if (token === renderToken) cachedBlob = b; }, 'image/png', 1);
+  setStatus(
+    bgImg ? 'Ready to export in full HD.' : 'Background photo not found; place JPG next to HTML or use Upload own photo.',
+    bgImg ? '' : 'err'
+  );
 }
 
 function getCaption() {
@@ -649,7 +891,8 @@ function getCaption() {
     return `Good Morning • सुप्रभात\n${state.showDate ? dateInfo.dateHi + '\n' : ''}\n${w.lead} ${w.highlight}\n\n${sender ? 'From: ' + sender : state.brandKicker}\n*${state.brandName}*\n${state.brandTagline}`;
   }
   const q = (state.useCustomEn ? state.enQuote : ENGLISH_WISHES[state.enIdx]).replace(/^[“"]+|[”"]+$/g, '');
-  return `Good Morning ${state.landscapeSub}\n${state.showDate ? dateInfo.dateEn + '\n' : ''}\n“${q}”\n\n${state.signLines.join(' • ')}\n${sender ? 'From: ' + sender + ' | ' : ''}*${state.brandName}*`;
+  const sign = [state.signLine1, state.signLine2, state.signLine3].filter(Boolean).join(' • ');
+  return `Good Morning ${state.landscapeSub}\n${state.showDate ? dateInfo.dateEn + '\n' : ''}\n“${q}”\n\n${sign}\n${sender ? 'From: ' + sender + ' | ' : ''}*${state.brandName}* — ${state.fromSubline}`;
 }
 
 function downloadBlob(blob, name) {
@@ -659,18 +902,62 @@ function downloadBlob(blob, name) {
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
+function renderQuotesLibrary() {
+  const grid = document.getElementById('quotesGrid');
+  document.getElementById('libTabHi').classList.toggle('active', libLang === 'hi');
+  document.getElementById('libTabEn').classList.toggle('active', libLang === 'en');
+  document.getElementById('libTabHi').setAttribute('aria-selected', String(libLang === 'hi'));
+  document.getElementById('libTabEn').setAttribute('aria-selected', String(libLang === 'en'));
+  grid.innerHTML = '';
+  if (libLang === 'hi') {
+    HINDI_WISHES.forEach((w, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const sel = state.format === 'p1' && !state.useCustomHi && state.hiIdx === i;
+      btn.className = 'q-item' + (sel ? ' selected' : '');
+      const num = document.createElement('span'); num.className = 'q-num'; num.textContent = String(i + 1).padStart(2, '0');
+      const txt = document.createElement('span'); txt.className = 'q-txt';
+      const t1 = document.createTextNode(w.lead + ' ');
+      const hi = document.createElement('span'); hi.className = 'q-hi'; hi.textContent = w.highlight;
+      txt.append(t1, hi); btn.append(num, txt);
+      btn.onclick = () => {
+        state.format = 'p1'; state.hiIdx = i; state.useCustomHi = false;
+        syncUI(); render(); document.getElementById('studio').scrollIntoView({ behavior: 'smooth' });
+      };
+      grid.appendChild(btn);
+    });
+  } else {
+    ENGLISH_WISHES.forEach((q, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const sel = state.format === 'p2' && !state.useCustomEn && state.enIdx === i;
+      btn.className = 'q-item' + (sel ? ' selected' : '');
+      const num = document.createElement('span'); num.className = 'q-num'; num.textContent = String(i + 1).padStart(2, '0');
+      const txt = document.createElement('span'); txt.className = 'q-txt'; txt.textContent = q;
+      btn.append(num, txt);
+      btn.onclick = () => {
+        state.format = 'p2'; state.enIdx = i; state.useCustomEn = false;
+        syncUI(); render(); document.getElementById('studio').scrollIntoView({ behavior: 'smooth' });
+      };
+      grid.appendChild(btn);
+    });
+  }
+}
+
 function syncUI() {
   const isP1 = state.format === 'p1';
   document.getElementById('tabP1').classList.toggle('active', isP1);
   document.getElementById('tabP2').classList.toggle('active', !isP1);
-  document.getElementById('tabP1').setAttribute('aria-selected', isP1);
-  document.getElementById('tabP2').setAttribute('aria-selected', !isP1);
+  document.getElementById('tabP1').setAttribute('aria-selected', String(isP1));
+  document.getElementById('tabP2').setAttribute('aria-selected', String(!isP1));
   document.getElementById('frame').className = 'canvas-frame ' + state.format;
   document.getElementById('metaLine').textContent = isP1
     ? '1080 × 1620 px · 2:3 Portrait · PNG · Asia/Kolkata'
     : '1600 × 900 px · 16:9 Landscape · PNG · Asia/Kolkata';
   document.getElementById('hiInputs').classList.toggle('hidden', !isP1);
   document.getElementById('enInputs').classList.toggle('hidden', isP1);
+  document.getElementById('brandP1Fields').classList.toggle('hidden', !isP1);
+  document.getElementById('brandP2Fields').classList.toggle('hidden', isP1);
   document.getElementById('quoteLabel').textContent = isP1 ? 'Daily wish (Hindi)' : 'Daily quote (English)';
   document.getElementById('quoteCounter').textContent = isP1
     ? (state.useCustomHi ? 'Custom' : `${String(state.hiIdx + 1).padStart(2, '0')} / ${HINDI_WISHES.length}`)
@@ -678,66 +965,137 @@ function syncUI() {
   document.getElementById('hiLead').value = state.useCustomHi ? state.hiLead : HINDI_WISHES[state.hiIdx].lead;
   document.getElementById('hiHighlight').value = state.useCustomHi ? state.hiHighlight : HINDI_WISHES[state.hiIdx].highlight;
   document.getElementById('enQuote').value = state.useCustomEn ? state.enQuote : ENGLISH_WISHES[state.enIdx];
+  document.getElementById('chkShowDate').checked = state.showDate;
+  document.getElementById('chkCupLogo').checked = state.showCupLogo;
   document.getElementById('cupLogoRow').classList.toggle('hidden', !(isP1 && getActiveBg().hasCup));
-  document.getElementById('btnBgClear').classList.toggle('hidden', !(isP1 ? state.customBgP1 : state.customBgP2));
+  document.getElementById('btnBgClear').classList.toggle('hidden', !getActiveBg().isCustom);
+  document.getElementById('chkShowPhoto').checked = state.showPhoto;
+  document.getElementById('photoStateText').textContent = state.showPhoto ? 'Shown' : 'Hidden';
   document.getElementById('photoControls').classList.toggle('hidden', !state.showPhoto);
   document.getElementById('btnPhotoClear').classList.toggle('hidden', !state.senderPhotoUrl);
+  document.getElementById('senderName').value = state.senderName;
+  document.getElementById('senderRole').value = state.senderRole;
+  document.getElementById('brandName').value = state.brandName;
+  document.getElementById('brandKicker').value = state.brandKicker;
+  document.getElementById('brandTagline').value = state.brandTagline;
+  document.getElementById('greetingSubHi').value = state.greetingSubHi;
+  document.getElementById('landscapeSub').value = state.landscapeSub;
+  document.getElementById('landscapeTagline').value = state.landscapeTagline;
+  document.getElementById('signLine1').value = state.signLine1;
+  document.getElementById('signLine2').value = state.signLine2;
+  document.getElementById('signLine3').value = state.signLine3;
+  document.getElementById('fromLine').value = state.fromLine;
+  document.getElementById('fromSubline').value = state.fromSubline;
+
   const bgWrap = document.getElementById('bgButtons');
   bgWrap.innerHTML = '';
   BG_PRESETS.filter(b => b.format === state.format).forEach(b => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'btn-sm' + ((isP1 ? !state.customBgP1 && state.bgIdP1 === b.id : !state.customBgP2 && state.bgIdP2 === b.id) ? ' active' : '');
+    const act = isP1 ? !state.customBgP1 && state.bgIdP1 === b.id : !state.customBgP2 && state.bgIdP2 === b.id;
+    btn.className = 'btn-sm' + (act ? ' active' : '');
     btn.textContent = b.label;
-    btn.onclick = () => { if (isP1) { state.bgIdP1 = b.id; state.customBgP1 = null; } else { state.bgIdP2 = b.id; state.customBgP2 = null; } syncUI(); render(); };
+    btn.onclick = () => {
+      if (isP1) { state.bgIdP1 = b.id; state.customBgP1 = null; }
+      else { state.bgIdP2 = b.id; state.customBgP2 = null; }
+      saveState(); syncUI(); render();
+    };
     bgWrap.appendChild(btn);
   });
+  renderQuotesLibrary();
 }
 
-document.getElementById('tabP1').onclick = () => { state.format = 'p1'; syncUI(); render(); };
-document.getElementById('tabP2').onclick = () => { state.format = 'p2'; syncUI(); render(); };
+// Event bindings
+document.getElementById('tabP1').onclick = () => { state.format = 'p1'; libLang = 'hi'; saveState(); syncUI(); render(); };
+document.getElementById('tabP2').onclick = () => { state.format = 'p2'; libLang = 'en'; saveState(); syncUI(); render(); };
+document.getElementById('navHi').onclick = () => { libLang = 'hi'; renderQuotesLibrary(); };
+document.getElementById('navEn').onclick = () => { libLang = 'en'; renderQuotesLibrary(); };
+document.getElementById('libTabHi').onclick = () => { libLang = 'hi'; renderQuotesLibrary(); };
+document.getElementById('libTabEn').onclick = () => { libLang = 'en'; renderQuotesLibrary(); };
+
 document.getElementById('btnBgUpload').onclick = () => document.getElementById('bgUpload').click();
 document.getElementById('bgUpload').onchange = e => {
   const f = e.target.files[0]; if (!f) return;
   const u = URL.createObjectURL(f);
-  if (state.format === 'p1') state.customBgP1 = u; else state.customBgP2 = u;
+  if (state.format === 'p1') { if (state.customBgP1) URL.revokeObjectURL(state.customBgP1); state.customBgP1 = u; }
+  else { if (state.customBgP2) URL.revokeObjectURL(state.customBgP2); state.customBgP2 = u; }
   e.target.value = ''; syncUI(); render();
 };
-document.getElementById('btnBgClear').onclick = () => { if (state.format === 'p1') state.customBgP1 = null; else state.customBgP2 = null; syncUI(); render(); };
-document.getElementById('chkShowPhoto').onchange = e => { state.showPhoto = e.target.checked; syncUI(); render(); };
+document.getElementById('btnBgClear').onclick = () => {
+  if (state.format === 'p1') { if (state.customBgP1) URL.revokeObjectURL(state.customBgP1); state.customBgP1 = null; }
+  else { if (state.customBgP2) URL.revokeObjectURL(state.customBgP2); state.customBgP2 = null; }
+  syncUI(); render();
+};
+
+document.getElementById('chkShowPhoto').onchange = e => { state.showPhoto = e.target.checked; saveState(); syncUI(); render(); };
 document.getElementById('btnPhotoUpload').onclick = () => document.getElementById('photoUpload').click();
 document.getElementById('photoUpload').onchange = e => {
   const f = e.target.files[0]; if (!f) return;
-  state.senderPhotoUrl = URL.createObjectURL(f); state.showPhoto = true;
-  document.getElementById('chkShowPhoto').checked = true;
-  document.getElementById('avatarPrev').innerHTML = '';
-  const im = document.createElement('img'); im.src = state.senderPhotoUrl; im.alt = 'Sender';
-  document.getElementById('avatarPrev').appendChild(im);
-  e.target.value = ''; syncUI(); render();
+  if (state.senderPhotoUrl) URL.revokeObjectURL(state.senderPhotoUrl);
+  state.senderPhotoUrl = URL.createObjectURL(f);
+  state.showPhoto = true;
+  const prev = document.getElementById('avatarPrev'); prev.innerHTML = '';
+  const im = document.createElement('img'); im.src = state.senderPhotoUrl; im.alt = 'Sender photo';
+  prev.appendChild(im);
+  e.target.value = ''; saveState(); syncUI(); render();
 };
 document.getElementById('btnPhotoClear').onclick = () => {
-  state.senderPhotoUrl = null; document.getElementById('avatarPrev').textContent = 'Σ'; syncUI(); render();
+  if (state.senderPhotoUrl) URL.revokeObjectURL(state.senderPhotoUrl);
+  state.senderPhotoUrl = null;
+  document.getElementById('avatarPrev').textContent = 'Σ';
+  syncUI(); render();
 };
-['senderName','senderRole','brandName','brandKicker','brandTagline','fromLine'].forEach(id => {
-  document.getElementById(id).oninput = e => { state[id] = e.target.value; render(); };
+
+['senderName','senderRole','brandName','brandKicker','brandTagline','greetingSubHi','landscapeSub','landscapeTagline','signLine1','signLine2','signLine3','fromLine','fromSubline'].forEach(id => {
+  document.getElementById(id).oninput = e => { state[id] = e.target.value; saveState(); render(); };
 });
-document.getElementById('hiLead').oninput = e => { state.useCustomHi = true; state.hiLead = e.target.value; syncUI(); render(); };
-document.getElementById('hiHighlight').oninput = e => { state.useCustomHi = true; state.hiHighlight = e.target.value; syncUI(); render(); };
-document.getElementById('enQuote').oninput = e => { state.useCustomEn = true; state.enQuote = e.target.value; syncUI(); render(); };
-document.getElementById('chkShowDate').onchange = e => { state.showDate = e.target.checked; render(); };
-document.getElementById('chkCupLogo').onchange = e => { state.showCupLogo = e.target.checked; render(); };
-document.getElementById('btnPrev').onclick = () => { if (state.format === 'p1') { state.hiIdx = (state.hiIdx - 1 + HINDI_WISHES.length) % HINDI_WISHES.length; state.useCustomHi = false; } else { state.enIdx = (state.enIdx - 1 + ENGLISH_WISHES.length) % ENGLISH_WISHES.length; state.useCustomEn = false; } syncUI(); render(); };
-document.getElementById('btnNext').onclick = () => { if (state.format === 'p1') { state.hiIdx = (state.hiIdx + 1) % HINDI_WISHES.length; state.useCustomHi = false; } else { state.enIdx = (state.enIdx + 1) % ENGLISH_WISHES.length; state.useCustomEn = false; } syncUI(); render(); };
-document.getElementById('btnToday').onclick = () => { dateInfo = getIstDateInfo(); if (state.format === 'p1') { state.hiIdx = dateInfo.hiIdx; state.useCustomHi = false; } else { state.enIdx = dateInfo.enIdx; state.useCustomEn = false; } syncUI(); render(); };
+document.getElementById('hiLead').oninput = e => { state.useCustomHi = true; state.hiLead = e.target.value; document.getElementById('quoteCounter').textContent = 'Custom'; render(); };
+document.getElementById('hiHighlight').oninput = e => { state.useCustomHi = true; state.hiHighlight = e.target.value; document.getElementById('quoteCounter').textContent = 'Custom'; render(); };
+document.getElementById('enQuote').oninput = e => { state.useCustomEn = true; state.enQuote = e.target.value; document.getElementById('quoteCounter').textContent = 'Custom'; render(); };
+
+document.getElementById('chkShowDate').onchange = e => { state.showDate = e.target.checked; saveState(); render(); };
+document.getElementById('chkCupLogo').onchange = e => { state.showCupLogo = e.target.checked; saveState(); render(); };
+
+document.getElementById('btnPrev').onclick = () => {
+  if (state.format === 'p1') { state.hiIdx = (state.hiIdx - 1 + HINDI_WISHES.length) % HINDI_WISHES.length; state.useCustomHi = false; }
+  else { state.enIdx = (state.enIdx - 1 + ENGLISH_WISHES.length) % ENGLISH_WISHES.length; state.useCustomEn = false; }
+  syncUI(); render();
+};
+document.getElementById('btnNext').onclick = () => {
+  if (state.format === 'p1') { state.hiIdx = (state.hiIdx + 1) % HINDI_WISHES.length; state.useCustomHi = false; }
+  else { state.enIdx = (state.enIdx + 1) % ENGLISH_WISHES.length; state.useCustomEn = false; }
+  syncUI(); render();
+};
+document.getElementById('btnToday').onclick = () => {
+  dateInfo = getIstDateInfo();
+  if (state.format === 'p1') { state.hiIdx = dateInfo.hiIdx; state.useCustomHi = false; }
+  else { state.enIdx = dateInfo.enIdx; state.useCustomEn = false; }
+  syncUI(); render();
+};
+
+document.getElementById('btnBrandToggle').onclick = () => {
+  const fields = document.getElementById('brandFields');
+  const isOpen = fields.classList.toggle('hidden') === false;
+  document.getElementById('btnBrandToggle').setAttribute('aria-expanded', String(isOpen));
+  document.getElementById('brandArrow').textContent = isOpen ? '▴' : '▾';
+};
+
+document.getElementById('btnReset').onclick = () => {
+  try { localStorage.removeItem(STORAGE_KEY); } catch {}
+  state = defaultState();
+  document.getElementById('avatarPrev').textContent = 'Σ';
+  syncUI(); render(); setStatus('Defaults restored.', 'ok');
+};
 
 async function doDownload() {
   const blob = cachedBlob || await new Promise(r => canvas.toBlob(r, 'image/png', 1));
-  if (!blob) return;
+  if (!blob) return setStatus('Download failed.', 'err');
   downloadBlob(blob, `GM-SIGMA-SIX-${state.format}-${dateInfo.dayIndex}.png`);
   setStatus('HD image download ho gayi.', 'ok');
 }
 document.getElementById('btnDownload').onclick = doDownload;
 document.getElementById('btnDownloadTop').onclick = doDownload;
+
 document.getElementById('btnShare').onclick = async () => {
   const msg = getCaption();
   try {
@@ -754,13 +1112,20 @@ document.getElementById('btnShare').onclick = async () => {
   } catch (err) {
     if (err && err.name !== 'AbortError') {
       window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+      setStatus('WhatsApp open ho gaya.', 'ok');
     }
   }
 };
+
 document.getElementById('btnCopy').onclick = async () => {
   try { await navigator.clipboard.writeText(getCaption()); setStatus('Caption copy ho gaya.', 'ok'); }
   catch { setStatus('Caption copy nahi ho paya.', 'err'); }
 };
+
+setInterval(() => {
+  const next = getIstDateInfo();
+  if (next.dayIndex !== dateInfo.dayIndex) { dateInfo = next; render(); }
+}, 60000);
 
 syncUI();
 render();
