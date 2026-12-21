@@ -3,614 +3,767 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#240b38">
-<title>Good Morning • SIGMA SIX</title>
+<meta name="theme-color" content="#f6f7f9">
+<title>Sigma Six Good Morning Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600;700;800;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Great+Vibes&family=Noto+Sans+Devanagari:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  body{
-    min-height:100vh;
-    padding:18px 14px 32px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background:radial-gradient(circle at 50% 8%,#4c2364 0%,#1b0a29 62%,#0d0416 100%);
-    font-family:'Poppins','Noto Sans Devanagari',sans-serif;
-    color:#fff;
-  }
-  .wrap{width:min(100%,680px);display:flex;flex-direction:column;align-items:center}
-
-  /* Switcher Tabs */
-  .tabs{
-    display:flex;
-    gap:10px;
-    margin-bottom:16px;
-    background:rgba(255,255,255,.08);
-    padding:6px;
-    border-radius:999px;
-    border:1px solid rgba(255,224,148,.35);
-  }
-  .tab{
-    border:0;
-    background:transparent;
-    color:#e8d9f2;
-    font:600 12.5px 'Poppins',sans-serif;
-    padding:8px 16px;
-    border-radius:999px;
-    cursor:pointer;
-    transition:all .2s ease;
-  }
-  .tab.active{
-    background:linear-gradient(135deg,#ffbe2e,#df6205);
-    color:#fff;
-    box-shadow:0 4px 12px rgba(0,0,0,.35);
-  }
-
-  .poster-wrap{display:none;width:100%;justify-content:center}
-  .poster-wrap.active{display:flex}
-
-  /* ================= DESIGN 1: PORTRAIT (2:3) ================= */
-  .poster1{
-    position:relative;
-    width:min(100%,460px);
-    aspect-ratio:2/3;
-    overflow:hidden;
-    border-radius:24px;
-    background:#281236;
-    border:2px solid #f2cf7e;
-    box-shadow:0 24px 65px rgba(0,0,0,.72),0 0 0 5px #46195c;
-  }
-  .bg-img{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    object-position:center;
-    z-index:1;
-    pointer-events:none;
-  }
-  .overlay1{
-    position:absolute;
-    inset:0;
-    z-index:2;
-    pointer-events:none;
-    background:linear-gradient(180deg,
-      rgba(22,7,36,.36) 0%,
-      rgba(22,7,36,.08) 34%,
-      rgba(16,6,26,.14) 64%,
-      rgba(15,5,24,.82) 100%);
-  }
-  .cup-logo{
-    position:absolute;
-    top:70.8%;
-    left:27.8%;
-    z-index:3;
-    transform:translate(-50%,-50%) rotate(-2deg) skewY(-3deg);
-    text-align:center;
-    pointer-events:none;
-    color:#4c0f74;
-    opacity:.86;
-    mix-blend-mode:multiply;
-    text-shadow:0 1px 0 rgba(255,255,255,.28);
-  }
-  .cup-sigma{font-family:Georgia,serif;font-size:clamp(26px,7.2vw,38px);font-weight:900;line-height:.86}
-  .cup-text{font-family:'Poppins',sans-serif;font-size:clamp(5.8px,1.65vw,8px);font-weight:800;letter-spacing:.85px;margin-top:2px;white-space:nowrap}
-
-  .date1{
-    position:absolute;
-    top:3.4%;
-    right:4%;
-    z-index:4;
-    max-width:92%;
-    padding:7px 15px;
-    border-radius:999px;
-    border:1.5px solid #f5cf76;
-    background:linear-gradient(135deg,#3e1163,#210838);
-    box-shadow:0 6px 18px rgba(0,0,0,.45);
-    color:#fff4d2;
-    font-size:clamp(10px,2.7vw,12.5px);
-    font-weight:700;
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
-  }
-  .head1{position:absolute;top:10.5%;left:4%;right:4%;z-index:4;text-align:center}
-  .gm1{
-    font-family:'Great Vibes',cursive;
-    font-size:clamp(54px,15vw,78px);
-    line-height:.94;
-    color:#3a0763;
-    -webkit-text-stroke:1.3px #f7dc94;
-    text-shadow:0 3px 0 #7b4312,0 8px 20px rgba(255,246,214,.75);
-  }
-  .hindi-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}
-  .hindi{
-    font-family:'Noto Sans Devanagari',sans-serif;
-    font-size:clamp(28px,8vw,42px);
-    font-weight:900;
-    line-height:1.18;
-    color:#fff4cc;
-    text-shadow:0 2px 0 #5b0c8c,0 4px 0 #2e0549,0 7px 16px rgba(0,0,0,.78),0 0 14px rgba(255,213,92,.45);
-  }
-  .flourish{width:clamp(34px,9.5vw,56px);height:18px;flex:0 0 auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.65))}
-  .sub1{
-    display:inline-block;
-    margin-top:6px;
-    padding:3px 13px;
-    border-radius:999px;
-    background:rgba(255,248,232,.84);
-    color:#240b36;
-    font-size:clamp(10px,2.9vw,13px);
-    font-weight:700;
-    box-shadow:0 3px 12px rgba(0,0,0,.25);
-  }
-  .quote1{
-    position:absolute;
-    top:43%;
-    right:4%;
-    z-index:4;
-    width:56%;
-    padding:4px 6px;
-    text-align:right;
-  }
-  .q-open{float:left;margin:-6px 6px 0 0;font:900 38px/0.7 Georgia,serif;color:#ffd84d;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 4px #000}
-  .quote-text1{
-    font-family:'Noto Sans Devanagari',sans-serif;
-    font-size:clamp(12.5px,3.5vw,16px);
-    line-height:1.62;
-    font-weight:700;
-    color:#fffdf7;
-    text-shadow:0 2px 10px rgba(0,0,0,.98),0 1px 4px rgba(0,0,0,.95),0 0 2px #000;
-  }
-  .quote-text1 .highlight{color:#ffe14d;font-weight:800}
-  .q-close{display:block;text-align:right;font:900 34px/0.5 Georgia,serif;color:#ffd84d;margin-top:6px;text-shadow:0 2px 10px rgba(0,0,0,.95),0 0 4px #000}
-
-  .brand1{
-    position:absolute;
-    bottom:3%;
-    left:8%;
-    right:8%;
-    z-index:4;
-    padding:9px 16px 11px;
-    border-radius:24px;
-    border:2px solid #f4cf79;
-    background:radial-gradient(circle at 50% 0%,#6d1db0 0%,#350a5e 68%,#20053b 100%);
-    box-shadow:0 10px 26px rgba(0,0,0,.65),0 0 18px rgba(255,212,102,.35);
-    text-align:center;
-  }
-  .global1{font-size:clamp(9px,2.4vw,11.5px);letter-spacing:2.4px;color:#ffe9ad;font-weight:700}
-  .sigma1{font-size:clamp(22px,6.8vw,34px);font-weight:900;letter-spacing:3px;line-height:1.08;color:#ffdf7d;text-shadow:0 2px 0 #7e440d,0 5px 14px rgba(0,0,0,.85)}
-  .tag1{font-size:clamp(7.5px,2vw,9.5px);letter-spacing:1.4px;color:#f7e4f5;margin-top:2px}
-
-  /* ================= DESIGN 2: LANDSCAPE (16:9) ================= */
-  .poster2{
-    position:relative;
-    width:100%;
-    max-width:660px;
-    aspect-ratio:16/9;
-    overflow:hidden;
-    border-radius:20px;
-    background:linear-gradient(135deg,#47b7ff 0%,#fff2b2 55%,#d4883b 100%);
-    border:2px solid #f2cf7e;
-    box-shadow:0 22px 60px rgba(0,0,0,.7),0 0 0 4px #46195c;
-  }
-  .overlay2{
-    position:absolute;
-    inset:0;
-    z-index:2;
-    pointer-events:none;
-    background:linear-gradient(90deg,rgba(0,0,0,.05) 0%,rgba(255,255,255,.06) 50%,rgba(0,0,0,.18) 100%);
-  }
-  .logo-pill2{
-    position:absolute;
-    top:5%;
-    left:3%;
-    z-index:4;
-    background:#fff;
-    padding:6px 14px;
-    border-radius:999px;
-    box-shadow:0 6px 18px rgba(0,0,0,.22);
-    display:flex;
-    align-items:center;
-    gap:8px;
-  }
-  .hex-icon{
-    width:26px;
-    height:26px;
-    flex:0 0 auto;
-    border-radius:7px;
-    background:linear-gradient(135deg,#8b22e2,#5a0fb5);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    color:#fff;
-    font:900 16px Georgia,serif;
-  }
-  .logo-txt2{line-height:1.1;text-align:left}
-  .logo-title2{font-size:clamp(12px,2.8vw,17px);font-weight:800;color:#0e2559;letter-spacing:.6px}
-  .logo-sub2{font-size:clamp(7px,1.5vw,9.5px);font-weight:600;color:#1b4d3e}
-
-  .head2{
-    position:absolute;
-    top:8%;
-    left:30%;
-    width:44%;
-    z-index:4;
-    text-align:center;
-  }
-  .gm2-top{
-    font-family:'Great Vibes',cursive;
-    font-size:clamp(32px,7.5vw,58px);
-    line-height:.85;
-    color:#0c2257;
-    text-shadow:0 2px 10px rgba(255,255,255,.8);
-  }
-  .gm2-mid{
-    font-family:'Great Vibes',cursive;
-    font-size:clamp(34px,8vw,60px);
-    line-height:.85;
-    color:#0f7a2c;
-    text-shadow:0 2px 10px rgba(255,255,255,.85);
-    margin-top:2px;
-  }
-  .gm2-line{
-    width:65%;
-    height:4px;
-    margin:4px auto 2px;
-    border-radius:999px;
-    background:#ffc815;
-  }
-  .gm2-sub{
-    font-family:'Caveat',cursive;
-    font-size:clamp(15px,3.6vw,26px);
-    font-weight:700;
-    color:#0c2257;
-    text-shadow:0 1px 6px rgba(255,255,255,.9);
-  }
-
-  .quote2{
-    position:absolute;
-    top:10%;
-    right:3%;
-    width:26%;
-    z-index:4;
-    font-family:'Caveat',cursive;
-    font-size:clamp(12px,2.5vw,19px);
-    line-height:1.18;
-    font-weight:700;
-    color:#0c2257;
-    text-align:right;
-    text-shadow:0 1px 8px rgba(255,255,255,.95);
-  }
-
-  .wood-sign2{
-    position:absolute;
-    bottom:22%;
-    left:36%;
-    transform:translateX(-50%) rotate(-2deg);
-    z-index:4;
-    padding:8px 16px;
-    border-radius:8px;
-    background:linear-gradient(145deg,#8f4f20,#5e2f0f);
-    border:1.5px solid #c9884c;
-    box-shadow:0 8px 18px rgba(0,0,0,.45);
-    font-family:'Caveat',cursive;
-    font-size:clamp(11px,2.3vw,16px);
-    line-height:1.15;
-    color:#fff8e8;
-    text-align:center;
-  }
-
-  .date2{
-    position:absolute;
-    bottom:5%;
-    left:3%;
-    z-index:4;
-    background:#fff1b8;
-    color:#0c2257;
-    padding:5px 12px;
-    border-radius:999px;
-    font-size:clamp(9px,1.9vw,12px);
-    font-weight:800;
-    border:1.5px solid #d4a63a;
-    box-shadow:0 4px 12px rgba(0,0,0,.3);
-  }
-  .from2{
-    position:absolute;
-    bottom:5%;
-    left:50%;
-    transform:translateX(-50%);
-    z-index:4;
-    background:#fff5d1;
-    color:#144d2a;
-    padding:4px 14px;
-    border-radius:10px;
-    border:1px solid #c4a34f;
-    text-align:center;
-    box-shadow:0 4px 12px rgba(0,0,0,.3);
-    white-space:nowrap;
-  }
-  .from2-main{font-size:clamp(8.5px,1.8vw,11px);font-weight:800}
-  .from2-sub{font-size:clamp(7px,1.4vw,9px);font-weight:600;color:#0c2257}
-
-  /* Actions */
-  .actions{display:flex;gap:12px;margin-top:18px;width:min(100%,460px)}
-  .btn{
-    flex:1;
-    border:1.5px solid rgba(255,232,163,.65);
-    border-radius:999px;
-    padding:13px 12px;
-    font:700 13.5px 'Poppins',sans-serif;
-    color:#fff;
-    cursor:pointer;
-    box-shadow:0 8px 22px rgba(0,0,0,.45);
-  }
-  .btn:disabled{opacity:.65;cursor:wait}
-  .wa{background:linear-gradient(135deg,#25d366,#0a7e5c)}
-  .dl{background:linear-gradient(135deg,#ffbe2e,#df6205)}
-  .status{text-align:center;color:#d9c5e6;font-size:11px;margin-top:10px;min-height:16px}
+  body{min-height:100vh;background:#f6f7f9;color:#111827;font-family:'Plus Jakarta Sans','Noto Sans Devanagari',system-ui,sans-serif;line-height:1.5}
+  header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e5e7eb}
+  .hbar{max-width:1200px;margin:0 auto;padding:0 16px;height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{font-size:17px;font-weight:700;color:#111827;text-decoration:none;white-space:nowrap}
+  .btn-top{min-height:40px;padding:8px 16px;border:0;border-radius:10px;background:#b45309;color:#fff;font:600 13.5px 'Plus Jakarta Sans',sans-serif;cursor:pointer;white-space:nowrap}
+  .btn-top:hover{background:#92400e}
+  main{max-width:1200px;margin:0 auto;padding:24px 16px 40px;display:grid;grid-template-columns:1fr;gap:24px}
+  @media(min-width:960px){main{grid-template-columns:7fr 5fr;align-items:start;gap:32px;padding:36px 24px 56px}}
+  .stage-card,.panel{background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:18px}
+  @media(min-width:640px){.stage-card,.panel{padding:24px}}
+  .canvas-frame{width:100%;margin:0 auto;overflow:hidden;border-radius:12px;background:#e5e7eb}
+  .canvas-frame.p1{max-width:440px;aspect-ratio:2/3}
+  .canvas-frame.p2{max-width:100%;aspect-ratio:16/9}
+  canvas{display:block;width:100%;height:100%}
+  .meta{margin-top:12px;text-align:center;font-size:12px;color:#64748b;font-variant-numeric:tabular-nums}
+  .actions{margin-top:16px;display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:520px){.actions{grid-template-columns:1fr 1fr 1fr}}
+  .btn{min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid transparent;font:600 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:background .15s}
+  .btn-wa{background:#047857;color:#fff}.btn-wa:hover{background:#065f46}
+  .btn-dl{background:#b45309;color:#fff}.btn-dl:hover{background:#92400e}
+  .btn-cp{background:#fff;border-color:#cbd5e1;color:#1e293b}.btn-cp:hover{background:#f8fafc}
+  .status{margin-top:10px;text-align:center;font-size:12px;color:#64748b;min-height:18px}
+  .status.ok{color:#065f46;font-weight:600}.status.err{color:#b91c1c;font-weight:600}
+  .panel{display:flex;flex-direction:column;gap:18px}
+  .label{font-size:12px;font-weight:600;color:#64748b;display:block;margin-bottom:6px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:#f1f5f9;border-radius:12px}
+  .seg button{min-height:42px;border:0;border-radius:9px;background:transparent;font:600 13.5px 'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif;color:#475569;cursor:pointer}
+  .seg button.active{background:#fff;color:#0f172a;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .hr{border:0;border-top:1px solid #f1f5f9}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .row-gap{display:flex;align-items:center;gap:8px}
+  .btn-sm{min-height:40px;padding:6px 12px;border-radius:9px;border:1px solid #e2e8f0;background:#fff;color:#334155;font:500 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer;flex:1}
+  .btn-sm:hover{background:#f8fafc}
+  .btn-sm.active{border-color:#b45309;background:#fffbeb;color:#92400e;font-weight:600}
+  .btn-icon{min-height:40px;min-width:40px;padding:0;border-radius:9px;border:1px solid #e2e8f0;background:#fff;color:#334155;cursor:pointer;font-weight:700}
+  input[type=text],textarea{width:100%;min-height:40px;padding:8px 12px;border-radius:9px;border:1px solid #e2e8f0;background:#f8fafc;color:#0f172a;font:500 13.5px 'Plus Jakarta Sans','Noto Sans Devanagari',sans-serif}
+  input[type=text]:focus,textarea:focus{outline:none;border-color:#b45309;background:#fff}
+  textarea{resize:vertical;min-height:76px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .chk{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#334155;cursor:pointer}
+  .chk input{width:16px;height:16px;accent-color:#b45309}
+  .hidden{display:none!important}
+  .avatar-prev{width:46px;height:46px;border-radius:50%;border:2px solid #d97706;overflow:hidden;background:#f1f5f9;flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-weight:700}
+  .avatar-prev img{width:100%;height:100%;object-fit:cover;object-position:top}
+  footer{border-top:1px solid #e5e7eb;background:#fff;padding:22px 16px;text-align:center;font-size:12px;color:#64748b}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <div class="tabs">
-    <button class="tab active" data-target="p1">🌅 Portrait (हिंदी)</button>
-    <button class="tab" data-target="p2">🌻 Landscape (Friends)</button>
+<header>
+  <div class="hbar">
+    <a class="brand" href="#studio">Sigma Six Studio</a>
+    <button type="button" class="btn-top" id="btnDownloadTop">Download HD</button>
   </div>
+</header>
 
-  <!-- DESIGN 1 -->
-  <div class="poster-wrap active" id="wrap-p1">
-    <section class="poster1" id="poster1" aria-label="Hindi Good Morning Poster">
-      <img class="bg-img" id="bgImg1" src="gm-background.jpg" alt="" crossorigin="anonymous">
-      <div class="overlay1"></div>
-      <div class="cup-logo" aria-hidden="true">
-        <div class="cup-sigma">Σ</div>
-        <div class="cup-text">SIGMA SIX</div>
+<main id="studio">
+  <section>
+    <div class="stage-card">
+      <div class="canvas-frame p1" id="frame">
+        <canvas id="posterCanvas" aria-label="Good Morning poster preview"></canvas>
       </div>
-      <div class="date1" id="date1">तारीख</div>
+      <div class="meta" id="metaLine">1080 × 1620 px · 2:3 Portrait · PNG · Asia/Kolkata</div>
+    </div>
 
-      <div class="head1">
-        <div class="gm1">Good Morning</div>
-        <div class="hindi-row">
-          <svg class="flourish" viewBox="0 0 80 24" aria-hidden="true">
-            <path d="M2 12 H58 M48 6 L58 12 L48 18" stroke="#480975" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-            <circle cx="71" cy="12" r="4" fill="#f6d78b" stroke="#480975" stroke-width="1.5"/>
-          </svg>
-          <div class="hindi">सुप्रभात</div>
-          <svg class="flourish" viewBox="0 0 80 24" aria-hidden="true">
-            <path d="M78 12 H22 M32 6 L22 12 L32 18" stroke="#480975" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-            <path d="M12 19 C4 13 6 5 12 9 C18 5 20 13 12 19Z" fill="#8b148c" stroke="#f6d78b" stroke-width="1.2"/>
-          </svg>
+    <div class="actions">
+      <button type="button" class="btn btn-wa" id="btnShare">WhatsApp Share</button>
+      <button type="button" class="btn btn-dl" id="btnDownload">Download HD</button>
+      <button type="button" class="btn btn-cp" id="btnCopy">Copy Caption</button>
+    </div>
+    <p class="status" id="status" aria-live="polite">Ready to export in full HD.</p>
+  </section>
+
+  <aside class="panel" aria-label="Customize poster">
+    <div>
+      <span class="label">Poster format</span>
+      <div class="seg" role="tablist">
+        <button type="button" role="tab" id="tabP1" class="active" aria-selected="true">Portrait · हिंदी</button>
+        <button type="button" role="tab" id="tabP2" aria-selected="false">Landscape · English</button>
+      </div>
+    </div>
+
+    <hr class="hr">
+
+    <div>
+      <span class="label">Background scene</span>
+      <div class="grid2" id="bgButtons"></div>
+      <div class="row-gap" style="margin-top:8px">
+        <input type="file" id="bgUpload" accept="image/*" class="hidden">
+        <button type="button" class="btn-sm" id="btnBgUpload">Upload own photo</button>
+        <button type="button" class="btn-icon hidden" id="btnBgClear" title="Remove custom background">✕</button>
+      </div>
+    </div>
+
+    <hr class="hr">
+
+    <div>
+      <div class="row">
+        <span class="label" style="margin:0">Sender photo (optional)</span>
+        <label class="chk" style="font-size:12px">
+          <input type="checkbox" id="chkShowPhoto"> Show slot
+        </label>
+      </div>
+      <div id="photoControls" class="hidden" style="margin-top:10px;display:flex;flex-direction:column;gap:10px">
+        <div class="row-gap">
+          <div class="avatar-prev" id="avatarPrev">Σ</div>
+          <input type="file" id="photoUpload" accept="image/*" class="hidden">
+          <button type="button" class="btn-sm" id="btnPhotoUpload">Upload photo</button>
+          <button type="button" class="btn-icon hidden" id="btnPhotoClear" title="Remove photo">✕</button>
         </div>
-        <div class="sub1">आपका दिन मधुर और मंगलमय हो।</div>
-      </div>
-
-      <div class="quote1">
-        <span class="q-open">“</span>
-        <div class="quote-text1" id="quote1">आज का संदेश</div>
-        <span class="q-close">”</span>
-      </div>
-
-      <footer class="brand1">
-        <div class="global1">— GLOBAL BUSINESS —</div>
-        <div class="sigma1">SIGMA SIX</div>
-        <div class="tag1">DREAM BIG • THINK BIG • GROW TOGETHER</div>
-      </footer>
-    </section>
-  </div>
-
-  <!-- DESIGN 2 -->
-  <div class="poster-wrap" id="wrap-p2">
-    <section class="poster2" id="poster2" aria-label="Landscape Good Morning Banner">
-      <img class="bg-img" id="bgImg2" src="gm-bg-2.jpg" alt="" crossorigin="anonymous">
-      <div class="overlay2"></div>
-
-      <div class="logo-pill2">
-        <div class="hex-icon">Σ</div>
-        <div class="logo-txt2">
-          <div class="logo-title2">SIGMA SIX</div>
-          <div class="logo-sub2">Utility Token • Community Power</div>
+        <div class="grid2">
+          <input type="text" id="senderName" placeholder="Your name">
+          <input type="text" id="senderRole" placeholder="Role / city">
         </div>
       </div>
+    </div>
 
-      <div class="head2">
-        <div class="gm2-top">Good</div>
-        <div class="gm2-mid">Morning</div>
-        <div class="gm2-line"></div>
-        <div class="gm2-sub">Friends ☺</div>
+    <hr class="hr">
+
+    <div>
+      <div class="row" style="margin-bottom:8px">
+        <span class="label" style="margin:0" id="quoteLabel">Daily wish (Hindi)</span>
+        <span id="quoteCounter" style="font-size:12px;color:#64748b;font-variant-numeric:tabular-nums">01 / 15</span>
       </div>
-
-      <div class="quote2" id="quote2">“May your day be filled with positive thoughts.”</div>
-
-      <div class="wood-sign2">
-        New Day<br>New Opportunities<br>New Success ☺
+      <div class="row-gap" style="margin-bottom:10px">
+        <button type="button" class="btn-icon" id="btnPrev" aria-label="Previous quote">‹</button>
+        <button type="button" class="btn-sm" id="btnToday">Today’s wish</button>
+        <button type="button" class="btn-icon" id="btnNext" aria-label="Next quote">›</button>
       </div>
-
-      <div class="date2" id="date2">📅 Date</div>
-      <div class="from2">
-        <div class="from2-main">From : Sigma Six Founder &amp; CEO</div>
-        <div class="from2-sub">— Together for a Better Tomorrow —</div>
+      <div id="hiInputs" style="display:flex;flex-direction:column;gap:8px">
+        <input type="text" id="hiLead" placeholder="Opening line">
+        <input type="text" id="hiHighlight" placeholder="Highlighted gold line">
       </div>
-    </section>
-  </div>
+      <div id="enInputs" class="hidden">
+        <textarea id="enQuote" placeholder="English morning message"></textarea>
+      </div>
+    </div>
 
-  <div class="actions">
-    <button class="btn wa" id="share">📱 WhatsApp Share</button>
-    <button class="btn dl" id="download">⬇ Download Image</button>
-  </div>
-  <p class="status" id="status">हर सुबह एक नया संदेश • Share positivity</p>
+    <hr class="hr">
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <label class="chk"><input type="checkbox" id="chkShowDate" checked> Show today’s date (IST)</label>
+      <label class="chk" id="cupLogoRow"><input type="checkbox" id="chkCupLogo" checked> Print emblem on tea mug</label>
+    </div>
+
+    <hr class="hr">
+
+    <div class="grid2">
+      <input type="text" id="brandName" value="SIGMA SIX" placeholder="Brand name">
+      <input type="text" id="brandKicker" value="GLOBAL BUSINESS" placeholder="Footer kicker">
+    </div>
+    <input type="text" id="brandTagline" value="DREAM BIG · THINK BIG · GROW TOGETHER" placeholder="Tagline">
+    <input type="text" id="fromLine" value="From: Sigma Six Founder & CEO" placeholder="Landscape sender line">
+  </aside>
 </main>
 
+<footer>Sigma Six Good Morning Studio · HD offline canvas export</footer>
+
 <script>
-const hindiWishes = [
-  ['सपने वो नहीं जो हम सोते समय देखते हैं,','सपने वो हैं जो हमें सोने नहीं देते।'],
-  ['विश्वास रखिए, हर नई सुबह','अपने साथ नई उम्मीदें लेकर आती है।'],
-  ['मेहनत और धैर्य का साथ रखिए,','सफलता एक दिन जरूर कदम चूमेगी।'],
-  ['हर दिन खुद का बेहतर रूप बनिए,','छोटी शुरुआत बड़े बदलाव लाती है।'],
-  ['मुश्किलें रास्ता रोकने नहीं आतीं,','वे हमें और मजबूत बनाने आती हैं।'],
-  ['सोच बड़ी रखिए और कदम बढ़ाइए,','मंज़िल मेहनत करने वालों को मिलती है।'],
-  ['आज का समय अनमोल है,','इसे अच्छे कामों में लगाइए।'],
-  ['खुश रहिए, मुस्कुराते रहिए,','आपकी सकारात्मकता दुनिया बदल सकती है।'],
-  ['हार तभी होती है जब आप प्रयास छोड़ते हैं,','इसलिए कोशिश करते रहिए।'],
-  ['हर सुबह एक नया अवसर है,','आज कुछ अच्छा और नया कीजिए।'],
-  ['रिश्तों में प्यार और काम में ईमानदारी,','यही जीवन की असली खूबसूरती है।'],
-  ['अपने लक्ष्य पर भरोसा रखिए,','लगातार प्रयास आपको मंज़िल तक पहुँचाएंगे।'],
-  ['कृतज्ञ रहिए और आगे बढ़ते रहिए,','खुशी सफर में भी मिलती है।'],
-  ['बड़ा सोचिए, अच्छा कीजिए,','और हर दिन कुछ नया सीखिए।'],
-  ['सफलता का कोई शॉर्टकट नहीं,','लगन और अनुशासन ही असली रास्ता हैं।']
+const PORTRAIT_SIZE = { width: 1080, height: 1620 };
+const LANDSCAPE_SIZE = { width: 1600, height: 900 };
+
+const BG_PRESETS = [
+  { id: 'tea-sunrise', label: 'Himalayan Tea', src: 'portrait-tea.jpg', format: 'p1', hasCup: true, cupPos: { x: 0.422, y: 0.794 }, mood: 'warm' },
+  { id: 'lotus-dawn', label: 'Lotus Lake', src: 'portrait-lotus.jpg', format: 'p1', hasCup: false, mood: 'cool' },
+  { id: 'sunflower-meadow', label: 'Sunflower Field', src: 'landscape-sunflower.jpg', format: 'p2', hasCup: false, mood: 'bright' },
+  { id: 'golden-hills', label: 'Green Tea Valley', src: 'landscape-hills.jpg', format: 'p2', hasCup: false, mood: 'warm' }
 ];
 
-const engWishes = [
-  '“May your day be filled with positive thoughts, good vibes and big opportunities.”',
-  '“Every sunrise brings fresh energy, new ideas, and a chance to grow stronger.”',
-  '“Dream big, stay consistent, and watch your hard work turn into success.”',
-  '“Start today with gratitude and a smile—great things are waiting ahead.”',
-  '“Believe in your vision. Small steps taken daily create massive results.”',
-  '“Surround yourself with positivity, focus on your goals, and keep moving forward.”',
-  '“Today is a brand new opportunity to become a better version of yourself.”'
+const HINDI_WISHES = [
+  { lead: 'सपने वो नहीं जो हम सोते समय देखते हैं,', highlight: 'सपने वो हैं जो हमें सोने नहीं देते।' },
+  { lead: 'विश्वास रखिए, हर नई सुबह', highlight: 'अपने साथ नई उम्मीदें लेकर आती है।' },
+  { lead: 'मेहनत और धैर्य का साथ रखिए,', highlight: 'सफलता एक दिन जरूर कदम चूमेगी।' },
+  { lead: 'हर दिन खुद का बेहतर रूप बनिए,', highlight: 'छोटी शुरुआत बड़े बदलाव लाती है।' },
+  { lead: 'मुश्किलें रास्ता रोकने नहीं आतीं,', highlight: 'वे हमें और मजबूत बनाने आती हैं।' },
+  { lead: 'सोच बड़ी रखिए और कदम बढ़ाइए,', highlight: 'मंज़िल मेहनत करने वालों को मिलती है।' },
+  { lead: 'आज का समय अनमोल है,', highlight: 'इसे अच्छे कामों में लगाइए।' },
+  { lead: 'खुश रहिए, मुस्कुराते रहिए,', highlight: 'आपकी सकारात्मकता दुनिया बदल सकती है।' },
+  { lead: 'हार तभी होती है जब आप प्रयास छोड़ते हैं,', highlight: 'इसलिए कोशिश करते रहिए।' },
+  { lead: 'हर सुबह एक नया अवसर है,', highlight: 'आज कुछ अच्छा और नया कीजिए।' },
+  { lead: 'रिश्तों में प्यार और काम में ईमानदारी,', highlight: 'यही जीवन की असली खूबसूरती है।' },
+  { lead: 'अपने लक्ष्य पर भरोसा रखिए,', highlight: 'लगातार प्रयास आपको मंज़िल तक पहुँचाएंगे।' },
+  { lead: 'कृतज्ञ रहिए और आगे बढ़ते रहिए,', highlight: 'खुशी सफर में भी मिलती है।' },
+  { lead: 'बड़ा सोचिए, अच्छा कीजिए,', highlight: 'और हर दिन कुछ नया सीखिए।' },
+  { lead: 'सफलता का कोई शॉर्टकट नहीं,', highlight: 'लगन और अनुशासन ही असली रास्ता हैं।' }
 ];
 
-const now = new Date();
-const parts = new Intl.DateTimeFormat('en-CA', {
-  timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit'
-}).formatToParts(now);
-const get = t => Number(parts.find(x => x.type === t).value);
-const day = Math.floor(Date.UTC(get('year'), get('month') - 1, get('day')) / 86400000);
+const ENGLISH_WISHES = [
+  'May your day be filled with positive thoughts, good vibes, and big opportunities.',
+  'Every sunrise brings fresh energy, new ideas, and a chance to grow stronger.',
+  'Dream big, stay consistent, and watch your hard work turn into success.',
+  'Start today with gratitude and a smile — great things are waiting ahead.',
+  'Believe in your vision. Small steps taken daily create lasting results.',
+  'Surround yourself with positivity, focus on your goals, and keep moving forward.',
+  'Today is a brand new opportunity to become a better version of yourself.',
+  'Kindness, clarity, and courage will carry you further than haste ever could.',
+  'Show up with purpose this morning; progress favors those who keep going.',
+  'Fresh air, clear mind, steady effort — that is the formula for a great day.',
+  'Every meaningful achievement begins with the quiet decision to try again today.',
+  'Let go of yesterday’s noise and give your best energy to what matters right now.',
+  'Great teams grow when everyone lifts the energy in the room each morning.',
+  'Stay curious, stay humble, and make today count for something worthwhile.',
+  'Wishing you calm focus, joyful conversations, and proud wins before sunset.'
+];
 
-const dateHi = new Intl.DateTimeFormat('hi-IN', {
-  weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata'
-}).format(now);
-const dateEn = new Intl.DateTimeFormat('en-IN', {
-  month: 'long', day: 'numeric', year: 'numeric', timeZone: 'Asia/Kolkata'
-}).format(now);
-
-const wHi = hindiWishes[((day % hindiWishes.length) + hindiWishes.length) % hindiWishes.length];
-const wEn = engWishes[((day % engWishes.length) + engWishes.length) % engWishes.length];
-
-document.getElementById('date1').textContent = dateHi;
-document.getElementById('quote1').innerHTML = `${wHi[0]} <span class="highlight">${wHi[1]}</span>`;
-
-document.getElementById('date2').textContent = `📅 ${dateEn}`;
-document.getElementById('quote2').textContent = wEn;
-
-let activeTab = 'p1';
-document.querySelectorAll('.tab').forEach(btn => {
-  btn.onclick = () => {
-    activeTab = btn.dataset.target;
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('.poster-wrap').forEach(w => w.classList.remove('active'));
-    document.getElementById(`wrap-${activeTab}`).classList.add('active');
+function getIstDateInfo(now = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now);
+  const get = t => Number((parts.find(p => p.type === t) || {}).value || 0);
+  const dayIndex = Math.floor(Date.UTC(get('year'), get('month') - 1, get('day')) / 86400000);
+  return {
+    dayIndex,
+    dateHi: new Intl.DateTimeFormat('hi-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(now),
+    dateEn: new Intl.DateTimeFormat('en-IN', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(now),
+    hiIdx: ((dayIndex % HINDI_WISHES.length) + HINDI_WISHES.length) % HINDI_WISHES.length,
+    enIdx: ((dayIndex % ENGLISH_WISHES.length) + ENGLISH_WISHES.length) % ENGLISH_WISHES.length
   };
-});
+}
 
+let dateInfo = getIstDateInfo();
+const state = {
+  format: 'p1',
+  bgIdP1: 'tea-sunrise',
+  bgIdP2: 'sunflower-meadow',
+  customBgP1: null,
+  customBgP2: null,
+  showPhoto: false,
+  senderPhotoUrl: null,
+  senderName: '',
+  senderRole: '',
+  hiIdx: dateInfo.hiIdx,
+  enIdx: dateInfo.enIdx,
+  useCustomHi: false,
+  useCustomEn: false,
+  hiLead: HINDI_WISHES[dateInfo.hiIdx].lead,
+  hiHighlight: HINDI_WISHES[dateInfo.hiIdx].highlight,
+  enQuote: ENGLISH_WISHES[dateInfo.enIdx],
+  showDate: true,
+  showCupLogo: true,
+  brandName: 'SIGMA SIX',
+  brandKicker: 'GLOBAL BUSINESS',
+  brandTagline: 'DREAM BIG · THINK BIG · GROW TOGETHER',
+  greetingSubHi: 'आपका दिन मधुर और मंगलमय हो।',
+  landscapeSub: 'Friends',
+  landscapeTagline: 'Utility Token · Community Power',
+  signLines: ['New Day', 'New Opportunities', 'New Success'],
+  fromLine: 'From: Sigma Six Founder & CEO',
+  fromSubline: 'Together for a Better Tomorrow'
+};
+
+const imgCache = new Map();
+let cachedBlob = null;
+const canvas = document.getElementById('posterCanvas');
 const statusEl = document.getElementById('status');
-const shareBtn = document.getElementById('share');
-const dlBtn = document.getElementById('download');
 
-function getShareMessage() {
-  if (activeTab === 'p1') {
-    return `🌅 *Good Morning • सुप्रभात*\n📅 ${dateHi}\n\n${wHi[0]} ${wHi[1]}\n\nGLOBAL BUSINESS\n*SIGMA SIX*\nDream Big • Think Big • Grow Together`;
-  }
-  return `🌻 *Good Morning Friends*\n📅 ${dateEn}\n\n${wEn}\n\nNew Day • New Opportunities • New Success\n*SIGMA SIX* — Together for a Better Tomorrow`;
+function setStatus(msg, tone = '') {
+  statusEl.textContent = msg;
+  statusEl.className = 'status' + (tone ? ' ' + tone : '');
 }
 
-async function ensureReady(imgId) {
-  const img = document.getElementById(imgId);
-  if (img && !img.complete) {
-    await new Promise(res => { img.onload = img.onerror = res; });
-  }
-  if (document.fonts && document.fonts.ready) {
-    await document.fonts.ready;
-  }
-}
-
-async function renderPosterBlob() {
-  const posterId = activeTab === 'p1' ? 'poster1' : 'poster2';
-  const imgId = activeTab === 'p1' ? 'bgImg1' : 'bgImg2';
-  await ensureReady(imgId);
-  const poster = document.getElementById(posterId);
-  const rect = poster.getBoundingClientRect();
-  const canvas = await html2canvas(poster, {
-    scale: 2,
-    width: Math.round(rect.width),
-    height: Math.round(rect.height),
-    backgroundColor: activeTab === 'p1' ? '#281236' : '#47b7ff',
-    useCORS: true,
-    allowTaint: false,
-    foreignObjectRendering: false,
-    logging: false
-  });
-  return new Promise((resolve, reject) => {
-    canvas.toBlob(blob => {
-      if (blob) return resolve(blob);
-      canvas.toBlob(jpgBlob => jpgBlob ? resolve(jpgBlob) : reject(new Error('Blob failed')), 'image/jpeg', 0.94);
-    }, 'image/png');
+function loadImage(src) {
+  if (imgCache.has(src)) return Promise.resolve(imgCache.get(src));
+  return new Promise((res, rej) => {
+    const img = new Image();
+    if (/^https?:\/\//i.test(src) && !src.startsWith(location.origin)) img.crossOrigin = 'anonymous';
+    img.onload = () => { imgCache.set(src, img); res(img); };
+    img.onerror = () => rej(new Error('Image load failed'));
+    img.src = src;
   });
 }
 
-function triggerDownload(blob, filename) {
+function drawCover(ctx, img, dx, dy, tw, th, focalY = 0.5) {
+  const sr = img.naturalWidth / img.naturalHeight, tr = tw / th;
+  let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight;
+  if (sr > tr) { sw = img.naturalHeight * tr; sx = (img.naturalWidth - sw) / 2; }
+  else { sh = img.naturalWidth / tr; sy = (img.naturalHeight - sh) * focalY; }
+  ctx.drawImage(img, sx, sy, sw, sh, dx, dy, tw, th);
+}
+
+function rr(ctx, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function wrap(ctx, text, maxW) {
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const lines = [];
+  let cur = words[0];
+  for (let i = 1; i < words.length; i++) {
+    const next = cur + ' ' + words[i];
+    if (ctx.measureText(next).width <= maxW) cur = next;
+    else { lines.push(cur); cur = words[i]; }
+  }
+  lines.push(cur);
+  return lines;
+}
+
+function drawSpaced(ctx, text, x, y, spacing, align = 'center') {
+  const chars = Array.from(text);
+  const ws = chars.map(c => ctx.measureText(c).width);
+  const total = ws.reduce((a, b) => a + b, 0) + spacing * Math.max(0, chars.length - 1);
+  let cx = align === 'center' ? x - total / 2 : x;
+  const prev = ctx.textAlign;
+  ctx.textAlign = 'left';
+  chars.forEach((c, i) => { ctx.fillText(c, cx, y); cx += ws[i] + spacing; });
+  ctx.textAlign = prev;
+}
+
+function drawCal(ctx, x, y, s, color) {
+  ctx.save();
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = Math.max(2, s * 0.11); ctx.lineCap = 'round';
+  rr(ctx, x, y + s * 0.16, s, s * 0.78, s * 0.16); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x, y + s * 0.44); ctx.lineTo(x + s, y + s * 0.44);
+  ctx.moveTo(x + s * 0.28, y); ctx.lineTo(x + s * 0.28, y + s * 0.28);
+  ctx.moveTo(x + s * 0.72, y); ctx.lineTo(x + s * 0.72, y + s * 0.28);
+  ctx.stroke();
+  [0.3, 0.5, 0.7].forEach(dx => { ctx.beginPath(); ctx.arc(x + s * dx, y + s * 0.71, s * 0.055, 0, Math.PI * 2); ctx.fill(); });
+  ctx.restore();
+}
+
+function drawSmile(ctx, cx, cy, r, color) {
+  ctx.save();
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = Math.max(2.2, r * 0.14); ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx - r * 0.34, cy - r * 0.2, r * 0.11, 0, Math.PI * 2); ctx.arc(cx + r * 0.34, cy - r * 0.2, r * 0.11, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy - r * 0.02, r * 0.52, 0.18 * Math.PI, 0.82 * Math.PI); ctx.stroke();
+  ctx.restore();
+}
+
+function drawMedallion(ctx, cx, cy, r, photoImg, showPhoto) {
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx, cy, r + 4, 0, Math.PI * 2);
+  const g = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+  g.addColorStop(0, '#fff0b8'); g.addColorStop(0.5, '#f0be59'); g.addColorStop(1, '#c88c28');
+  ctx.fillStyle = g; ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 4; ctx.fill();
+  ctx.shadowColor = 'transparent';
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = '#1b0b30'; ctx.fill();
+  const ir = r - 3;
+  ctx.beginPath(); ctx.arc(cx, cy, ir, 0, Math.PI * 2); ctx.clip();
+  if (showPhoto && photoImg) {
+    drawCover(ctx, photoImg, cx - ir, cy - ir, ir * 2, ir * 2, 0.25);
+  } else if (showPhoto) {
+    const sg = ctx.createRadialGradient(cx, cy - ir * 0.25, ir * 0.1, cx, cy, ir * 1.15);
+    sg.addColorStop(0, '#4f2878'); sg.addColorStop(1, '#1d0d33');
+    ctx.fillStyle = sg; ctx.fillRect(cx - ir, cy - ir, ir * 2, ir * 2);
+    ctx.fillStyle = 'rgba(248,218,142,.85)';
+    ctx.beginPath(); ctx.arc(cx, cy - ir * 0.18, ir * 0.28, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx, cy + ir * 0.62, ir * 0.56, Math.PI * 1.08, Math.PI * 1.92); ctx.fill();
+  } else {
+    const cg = ctx.createLinearGradient(cx - ir, cy - ir, cx + ir, cy + ir);
+    cg.addColorStop(0, '#7220ba'); cg.addColorStop(0.6, '#3f0e72'); cg.addColorStop(1, '#1d0636');
+    ctx.fillStyle = cg; ctx.fillRect(cx - ir, cy - ir, ir * 2, ir * 2);
+    ctx.fillStyle = '#ffe596'; ctx.font = `700 ${Math.round(ir * 1.25)}px Georgia,serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('Σ', cx, cy + 2);
+  }
+  ctx.restore();
+}
+
+function getActiveBg() {
+  if (state.format === 'p1') {
+    if (state.customBgP1) return { src: state.customBgP1, hasCup: false, cupPos: { x: 0.422, y: 0.794 }, mood: 'warm' };
+    return BG_PRESETS.find(b => b.id === state.bgIdP1) || BG_PRESETS[0];
+  }
+  if (state.customBgP2) return { src: state.customBgP2, hasCup: false, cupPos: { x: 0.422, y: 0.794 }, mood: 'bright' };
+  return BG_PRESETS.find(b => b.id === state.bgIdP2) || BG_PRESETS[2];
+}
+
+function drawPortrait(ctx, bgImg, photoImg, bg) {
+  const { width: W, height: H } = PORTRAIT_SIZE;
+  if (bgImg) drawCover(ctx, bgImg, 0, 0, W, H);
+  else {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#1f396b'); g.addColorStop(0.42, '#5a638e'); g.addColorStop(0.65, '#f0be7b'); g.addColorStop(1, '#160b26');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+
+  const ts = ctx.createLinearGradient(0, 0, 0, H * 0.34);
+  ts.addColorStop(0, 'rgba(14,20,44,.34)'); ts.addColorStop(0.65, 'rgba(14,20,44,.08)'); ts.addColorStop(1, 'rgba(14,20,44,0)');
+  ctx.fillStyle = ts; ctx.fillRect(0, 0, W, H * 0.34);
+
+  const bs = ctx.createLinearGradient(0, H * 0.8, 0, H);
+  bs.addColorStop(0, 'rgba(12,6,24,0)'); bs.addColorStop(1, 'rgba(12,6,24,.62)');
+  ctx.fillStyle = bs; ctx.fillRect(0, H * 0.8, W, H * 0.2);
+
+  // Fixed & curved porcelain mug logo
+  if (bg.hasCup && state.showCupLogo) {
+    const cupText = (state.brandName.trim().slice(0, 12) || 'SIGMA SIX').toUpperCase();
+    ctx.save();
+    ctx.translate(W * bg.cupPos.x, H * bg.cupPos.y);
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.globalAlpha = 0.84;
+    ctx.strokeStyle = '#3b0e64'; ctx.lineWidth = 2.6;
+    ctx.beginPath(); ctx.arc(0, -18, 26, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 1; ctx.globalAlpha = 0.55;
+    ctx.beginPath(); ctx.arc(0, -18, 30, 0, Math.PI * 2); ctx.stroke();
+    ctx.globalAlpha = 0.9; ctx.fillStyle = '#370b60';
+    ctx.font = '700 38px Georgia,serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('Σ', 0, -16);
+    ctx.font = '800 16px "Poppins",sans-serif';
+    const chars = Array.from(cupText), sp = 1.6, ws = chars.map(c => ctx.measureText(c).width);
+    const total = ws.reduce((a, b) => a + b, 0) + sp * Math.max(0, chars.length - 1);
+    const ig = ctx.createLinearGradient(-total / 2, 0, total / 2, 0);
+    ig.addColorStop(0, '#4d1482'); ig.addColorStop(0.55, '#3b0e64'); ig.addColorStop(1, '#240740');
+    ctx.fillStyle = ig; ctx.textAlign = 'left';
+    let dx = -total / 2;
+    chars.forEach((ch, i) => {
+      const mid = dx + ws[i] / 2, norm = total > 0 ? mid / (total / 2) : 0;
+      ctx.save();
+      ctx.translate(mid, 26 + 5.5 * (1 - norm * norm));
+      ctx.rotate(-norm * 0.085);
+      ctx.scale(1 - Math.abs(norm) * 0.12, 1);
+      ctx.fillText(ch, -ws[i] / 2, 0);
+      ctx.restore();
+      dx += ws[i] + sp;
+    });
+    ctx.strokeStyle = 'rgba(130,82,16,.72)'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(-42, 39); ctx.quadraticCurveTo(0, 45, 42, 39); ctx.stroke();
+    ctx.restore();
+  }
+
+  ctx.save(); ctx.strokeStyle = 'rgba(246,214,134,.68)'; ctx.lineWidth = 3.5; rr(ctx, 26, 26, W - 52, H - 52, 34); ctx.stroke(); ctx.restore();
+
+  if (state.showDate) {
+    ctx.save();
+    ctx.font = '600 26px "Noto Sans Devanagari","Poppins",sans-serif';
+    const dw = Math.min(W - 110, ctx.measureText(dateInfo.dateHi).width + 86);
+    const px = W - 58 - dw;
+    rr(ctx, px, 54, dw, 56, 28);
+    ctx.fillStyle = 'rgba(24,14,48,.84)'; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(245,207,118,.88)'; ctx.stroke();
+    drawCal(ctx, px + 24, 70, 24, '#fae09e');
+    ctx.fillStyle = '#fff8e2'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(dateInfo.dateHi, px + 62, 83, dw - 86);
+    ctx.restore();
+  }
+
+  const hy = state.showDate ? 228 : 196;
+  ctx.save();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '400 156px "Great Vibes",cursive';
+  ctx.shadowColor = 'rgba(10,12,34,.58)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 6;
+  ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.strokeStyle = '#2d0c4e';
+  ctx.strokeText('Good Morning', W / 2, hy);
+  const gmg = ctx.createLinearGradient(0, hy - 65, 0, hy + 55);
+  gmg.addColorStop(0, '#fffaf0'); gmg.addColorStop(0.55, '#fae08f'); gmg.addColorStop(1, '#d99a28');
+  ctx.fillStyle = gmg; ctx.fillText('Good Morning', W / 2, hy);
+  ctx.restore();
+
+  const hindiY = hy + 124;
+  ctx.save();
+  ctx.font = '900 100px "Noto Sans Devanagari",sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.shadowColor = 'rgba(8,10,28,.78)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+  ctx.fillStyle = '#fff9e6'; ctx.fillText('सुप्रभात', W / 2, hindiY);
+  ctx.restore();
+
+  const sy = hindiY + 90;
+  ctx.save();
+  ctx.font = '600 30px "Noto Sans Devanagari",sans-serif';
+  const sw = Math.min(W - 180, ctx.measureText(state.greetingSubHi).width + 58);
+  rr(ctx, W / 2 - sw / 2, sy - 28, sw, 56, 28);
+  ctx.fillStyle = 'rgba(255,250,236,.92)'; ctx.fill();
+  ctx.fillStyle = '#24103e'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(state.greetingSubHi, W / 2, sy + 1, sw - 40);
+  ctx.restore();
+
+  const wish = state.useCustomHi ? { lead: state.hiLead, highlight: state.hiHighlight } : HINDI_WISHES[state.hiIdx];
+  const isCenter = bg.mood === 'cool';
+  const bw = isCenter ? W - 220 : 620;
+  ctx.save();
+  ctx.font = '700 38px "Noto Sans Devanagari",sans-serif';
+  const l1 = wrap(ctx, wish.lead, bw - 56);
+  ctx.font = '800 40px "Noto Sans Devanagari",sans-serif';
+  const l2 = wrap(ctx, wish.highlight, bw - 56);
+  const bh = Math.max(120, (l1.length + l2.length) * 60 + 56);
+  const bx = isCenter ? (W - bw) / 2 : W - 56 - bw;
+  const by = isCenter ? H * 0.56 : H * 0.51;
+  rr(ctx, bx, by, bw, bh, 26);
+  ctx.fillStyle = 'rgba(14,10,32,.44)'; ctx.fill();
+  ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(246,214,134,.34)'; ctx.stroke();
+  ctx.textAlign = isCenter ? 'center' : 'right'; ctx.textBaseline = 'top';
+  ctx.shadowColor = 'rgba(0,0,0,.72)'; ctx.shadowBlur = 12;
+  let cy = by + 28;
+  const ax = isCenter ? bx + bw / 2 : bx + bw - 30;
+  ctx.font = '700 38px "Noto Sans Devanagari",sans-serif'; ctx.fillStyle = '#fff';
+  l1.forEach(t => { ctx.fillText(t, ax, cy); cy += 60; });
+  ctx.font = '800 40px "Noto Sans Devanagari",sans-serif'; ctx.fillStyle = '#ffe25c';
+  l2.forEach(t => { ctx.fillText(t, ax, cy); cy += 60; });
+  ctx.restore();
+
+  // Upgraded Double-Gold Luxury Footer (clears mug saucer)
+  const fw = W - 88, fh = 154, fx = (W - fw) / 2, fy = H - fh - 22;
+  ctx.save();
+  rr(ctx, fx, fy, fw, fh, 28);
+  const fg = ctx.createLinearGradient(fx, fy, fx + fw, fy + fh);
+  fg.addColorStop(0, 'rgba(20,12,42,.94)'); fg.addColorStop(0.55, 'rgba(38,13,68,.96)'); fg.addColorStop(1, 'rgba(18,14,44,.96)');
+  ctx.fillStyle = fg; ctx.shadowColor = 'rgba(0,0,0,.52)'; ctx.shadowBlur = 28; ctx.shadowOffsetY = 10; ctx.fill();
+  ctx.shadowColor = 'transparent';
+  ctx.lineWidth = 3; ctx.strokeStyle = '#f3cf78'; ctx.stroke();
+  rr(ctx, fx + 8, fy + 8, fw - 16, fh - 16, 21); ctx.lineWidth = 1.2; ctx.strokeStyle = 'rgba(243,207,120,.35)'; ctx.stroke();
+  drawMedallion(ctx, fx + 86, fy + fh / 2, 52, photoImg, state.showPhoto);
+  ctx.fillStyle = 'rgba(243,207,120,.55)'; ctx.fillRect(fx + 166, fy + 26, 1.8, fh - 52);
+  const tx = fx + 194, maxTW = fx + fw - 36 - tx;
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  const sName = state.senderName.trim(), sRole = state.senderRole.trim();
+  if (state.showPhoto && (sName || sRole)) {
+    ctx.font = '700 22px "Poppins",sans-serif'; ctx.fillStyle = '#fff5d8';
+    ctx.fillText([sName, sRole].filter(Boolean).join(' · '), tx, fy + 44, maxTW);
+    ctx.font = '900 54px "Poppins",sans-serif'; ctx.fillStyle = '#f7d270';
+    ctx.fillText(state.brandName.toUpperCase(), tx, fy + 90, maxTW);
+    ctx.font = '600 16px "Poppins",sans-serif'; ctx.fillStyle = 'rgba(244,232,248,.88)';
+    ctx.fillText(state.brandTagline.toUpperCase(), tx, fy + 128, maxTW);
+  } else {
+    ctx.font = '700 19px "Poppins",sans-serif'; ctx.fillStyle = '#fae1a2';
+    drawSpaced(ctx, state.brandKicker.toUpperCase(), tx, fy + 40, 3.6, 'left');
+    ctx.font = '900 58px "Poppins",sans-serif'; ctx.fillStyle = '#f7d270';
+    ctx.fillText(state.brandName.toUpperCase(), tx, fy + 86, maxTW);
+    ctx.font = '600 16px "Poppins",sans-serif'; ctx.fillStyle = 'rgba(245,235,248,.9)';
+    ctx.fillText(state.brandTagline.toUpperCase(), tx, fy + 127, maxTW);
+  }
+  ctx.restore();
+}
+
+function drawLandscape(ctx, bgImg, photoImg) {
+  const { width: W, height: H } = LANDSCAPE_SIZE;
+  if (bgImg) drawCover(ctx, bgImg, 0, 0, W, H);
+  else {
+    const g = ctx.createLinearGradient(0, 0, w = W, H);
+    g.addColorStop(0, '#1689e0'); g.addColorStop(0.5, '#b6e2f9'); g.addColorStop(0.75, '#fff0b2'); g.addColorStop(1, '#3b7e2f');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+
+  ctx.save(); ctx.strokeStyle = 'rgba(255,232,166,.75)'; ctx.lineWidth = 3.5; rr(ctx, 20, 20, W - 40, H - 40, 26); ctx.stroke(); ctx.restore();
+
+  // Top-left badge
+  ctx.save();
+  rr(ctx, 48, 44, 430, 88, 44); ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fill();
+  rr(ctx, 63, 59, 58, 58, 17);
+  const hg = ctx.createLinearGradient(63, 59, 121, 117); hg.addColorStop(0, '#7c1fd1'); hg.addColorStop(1, '#4d0c9c');
+  ctx.fillStyle = hg; ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = '700 38px Georgia,serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('Σ', 92, 89);
+  ctx.textAlign = 'left'; ctx.fillStyle = '#0e2559'; ctx.font = '800 29px "Poppins",sans-serif'; ctx.fillText(state.brandName.toUpperCase(), 137, 78, 320);
+  ctx.fillStyle = '#1b5e43'; ctx.font = '600 16px "Poppins",sans-serif'; ctx.fillText(state.landscapeTagline, 137, 105, 320);
+  ctx.restore();
+
+  // Center heading (no hazy sky wash!)
+  ctx.save();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.lineWidth = 10; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(255,255,255,.88)';
+  ctx.font = '400 140px "Great Vibes",cursive'; ctx.strokeText('Good', W / 2, 134); ctx.fillStyle = '#0b2156'; ctx.fillText('Good', W / 2, 134);
+  ctx.font = '400 146px "Great Vibes",cursive'; ctx.strokeText('Morning', W / 2, 252); ctx.fillStyle = '#0c782a'; ctx.fillText('Morning', W / 2, 252);
+  ctx.fillStyle = '#f5b800'; rr(ctx, W / 2 - 150, 322, 300, 8, 4); ctx.fill();
+  ctx.font = '700 66px "Caveat",cursive';
+  const fw = ctx.measureText(state.landscapeSub).width;
+  ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(255,255,255,.9)';
+  ctx.strokeText(state.landscapeSub, W / 2 - 24, 378); ctx.fillStyle = '#0b2156'; ctx.fillText(state.landscapeSub, W / 2 - 24, 378);
+  drawSmile(ctx, W / 2 + fw / 2 + 12, 377, 22, '#0b2156');
+  ctx.restore();
+
+  // Quote box top-right
+  const qRaw = (state.useCustomEn ? state.enQuote : ENGLISH_WISHES[state.enIdx]).replace(/^[“"]+|[”"]+$/g, '');
+  ctx.save();
+  ctx.font = '700 36px "Caveat",cursive';
+  const ql = wrap(ctx, `“${qRaw}”`, 394).slice(0, 5);
+  rr(ctx, W - 478, 50, 430, 38 + ql.length * 44, 20);
+  ctx.fillStyle = 'rgba(255,255,255,.74)'; ctx.fill();
+  ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.stroke();
+  ctx.fillStyle = '#0b1e4d'; ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+  ql.forEach((t, i) => ctx.fillText(t, W - 68, 72 + i * 44));
+  ctx.restore();
+
+  // Wood plaque
+  ctx.save();
+  ctx.translate(W / 2, 558); ctx.rotate(-0.018);
+  rr(ctx, -176, -84, 352, 168, 18);
+  const wg = ctx.createLinearGradient(0, -84, 0, 84);
+  wg.addColorStop(0, '#8d5022'); wg.addColorStop(0.5, '#733e16'); wg.addColorStop(1, '#542a0b');
+  ctx.fillStyle = wg; ctx.shadowColor = 'rgba(0,0,0,.34)'; ctx.shadowBlur = 22; ctx.fill();
+  ctx.shadowColor = 'transparent'; ctx.lineWidth = 3; ctx.strokeStyle = '#dca25f'; ctx.stroke();
+  ctx.fillStyle = '#fff8e8'; ctx.font = '700 36px "Caveat",cursive'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  state.signLines.forEach((t, i) => ctx.fillText(t, 0, (i - 1) * 42, 308));
+  ctx.restore();
+
+  // Edge-to-edge luxury ribbon footer
+  const bx = 44, bw = W - 88, bh = 104, by = H - bh - 34;
+  ctx.save();
+  rr(ctx, bx, by, bw, bh, 24);
+  const bg = ctx.createLinearGradient(bx, by, bx + bw, by + bh);
+  bg.addColorStop(0, 'rgba(10,26,38,.90)'); bg.addColorStop(0.55, 'rgba(12,34,42,.92)'); bg.addColorStop(1, 'rgba(18,22,46,.92)');
+  ctx.fillStyle = bg; ctx.shadowColor = 'rgba(0,0,0,.42)'; ctx.shadowBlur = 24; ctx.fill();
+  ctx.shadowColor = 'transparent';
+  ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(244,209,126,.85)'; ctx.stroke();
+  rr(ctx, bx + 6, by + 6, bw - 12, bh - 12, 19); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(244,209,126,.28)'; ctx.stroke();
+  if (state.showDate) {
+    drawCal(ctx, bx + 34, by + 37, 28, '#fae09c');
+    ctx.fillStyle = '#fff5d8'; ctx.font = '700 26px "Poppins",sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillText(dateInfo.dateEn, bx + 76, by + bh / 2 + 1);
+  }
+  const ax = bx + bw - 58;
+  drawMedallion(ctx, ax, by + bh / 2, 36, photoImg, state.showPhoto);
+  const sName = state.senderName.trim(), sRole = state.senderRole.trim();
+  const line1 = state.showPhoto && sName ? `${sName}${sRole ? ' · ' + sRole : ''}` : state.fromLine;
+  const line2 = state.showPhoto && sName ? state.brandName.toUpperCase() : state.fromSubline;
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#fff6d8'; ctx.font = '700 24px "Poppins",sans-serif'; ctx.fillText(line1, ax - 60, by + 38, 660);
+  ctx.fillStyle = '#f2cc70'; ctx.font = '600 18px "Poppins",sans-serif'; ctx.fillText(`— ${line2} —`, ax - 60, by + 69, 660);
+  ctx.restore();
+}
+
+async function render() {
+  const dims = state.format === 'p1' ? PORTRAIT_SIZE : LANDSCAPE_SIZE;
+  canvas.width = dims.width; canvas.height = dims.height;
+  const ctx = canvas.getContext('2d');
+  const bg = getActiveBg();
+  const [bgImg, photoImg] = await Promise.all([
+    loadImage(bg.src).catch(() => null),
+    state.showPhoto && state.senderPhotoUrl ? loadImage(state.senderPhotoUrl).catch(() => null) : Promise.resolve(null),
+    document.fonts ? document.fonts.ready : Promise.resolve()
+  ]);
+  ctx.clearRect(0, 0, dims.width, dims.height);
+  if (state.format === 'p1') drawPortrait(ctx, bgImg, photoImg, bg);
+  else drawLandscape(ctx, bgImg, photoImg);
+  canvas.toBlob(b => { cachedBlob = b; }, 'image/png', 1);
+  setStatus(bgImg ? 'Ready to export in full HD.' : 'Background photo not found; showing gradient fallback.', bgImg ? '' : 'err');
+}
+
+function getCaption() {
+  const sender = [state.senderName.trim(), state.senderRole.trim()].filter(Boolean).join(' — ');
+  if (state.format === 'p1') {
+    const w = state.useCustomHi ? { lead: state.hiLead, highlight: state.hiHighlight } : HINDI_WISHES[state.hiIdx];
+    return `Good Morning • सुप्रभात\n${state.showDate ? dateInfo.dateHi + '\n' : ''}\n${w.lead} ${w.highlight}\n\n${sender ? 'From: ' + sender : state.brandKicker}\n*${state.brandName}*\n${state.brandTagline}`;
+  }
+  const q = (state.useCustomEn ? state.enQuote : ENGLISH_WISHES[state.enIdx]).replace(/^[“"]+|[”"]+$/g, '');
+  return `Good Morning ${state.landscapeSub}\n${state.showDate ? dateInfo.dateEn + '\n' : ''}\n“${q}”\n\n${state.signLines.join(' • ')}\n${sender ? 'From: ' + sender + ' | ' : ''}*${state.brandName}*`;
+}
+
+function downloadBlob(blob, name) {
   const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
+  const a = document.createElement('a'); a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
-dlBtn.onclick = async () => {
-  dlBtn.disabled = shareBtn.disabled = true;
-  statusEl.textContent = 'HD image तैयार हो रही है...';
-  try {
-    const blob = await renderPosterBlob();
-    const ext = blob.type === 'image/jpeg' ? 'jpg' : 'png';
-    triggerDownload(blob, `GM-SIGMA-SIX-${activeTab}-${day}.${ext}`);
-    statusEl.textContent = 'Image download हो गई है।';
-  } catch (e) {
-    statusEl.textContent = 'Download में दिक्कत आई; Live server/GitHub Pages पर चलाएं।';
-  } finally {
-    dlBtn.disabled = shareBtn.disabled = false;
-  }
+function syncUI() {
+  const isP1 = state.format === 'p1';
+  document.getElementById('tabP1').classList.toggle('active', isP1);
+  document.getElementById('tabP2').classList.toggle('active', !isP1);
+  document.getElementById('tabP1').setAttribute('aria-selected', isP1);
+  document.getElementById('tabP2').setAttribute('aria-selected', !isP1);
+  document.getElementById('frame').className = 'canvas-frame ' + state.format;
+  document.getElementById('metaLine').textContent = isP1
+    ? '1080 × 1620 px · 2:3 Portrait · PNG · Asia/Kolkata'
+    : '1600 × 900 px · 16:9 Landscape · PNG · Asia/Kolkata';
+  document.getElementById('hiInputs').classList.toggle('hidden', !isP1);
+  document.getElementById('enInputs').classList.toggle('hidden', isP1);
+  document.getElementById('quoteLabel').textContent = isP1 ? 'Daily wish (Hindi)' : 'Daily quote (English)';
+  document.getElementById('quoteCounter').textContent = isP1
+    ? (state.useCustomHi ? 'Custom' : `${String(state.hiIdx + 1).padStart(2, '0')} / ${HINDI_WISHES.length}`)
+    : (state.useCustomEn ? 'Custom' : `${String(state.enIdx + 1).padStart(2, '0')} / ${ENGLISH_WISHES.length}`);
+  document.getElementById('hiLead').value = state.useCustomHi ? state.hiLead : HINDI_WISHES[state.hiIdx].lead;
+  document.getElementById('hiHighlight').value = state.useCustomHi ? state.hiHighlight : HINDI_WISHES[state.hiIdx].highlight;
+  document.getElementById('enQuote').value = state.useCustomEn ? state.enQuote : ENGLISH_WISHES[state.enIdx];
+  document.getElementById('cupLogoRow').classList.toggle('hidden', !(isP1 && getActiveBg().hasCup));
+  document.getElementById('btnBgClear').classList.toggle('hidden', !(isP1 ? state.customBgP1 : state.customBgP2));
+  document.getElementById('photoControls').classList.toggle('hidden', !state.showPhoto);
+  document.getElementById('btnPhotoClear').classList.toggle('hidden', !state.senderPhotoUrl);
+  const bgWrap = document.getElementById('bgButtons');
+  bgWrap.innerHTML = '';
+  BG_PRESETS.filter(b => b.format === state.format).forEach(b => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-sm' + ((isP1 ? !state.customBgP1 && state.bgIdP1 === b.id : !state.customBgP2 && state.bgIdP2 === b.id) ? ' active' : '');
+    btn.textContent = b.label;
+    btn.onclick = () => { if (isP1) { state.bgIdP1 = b.id; state.customBgP1 = null; } else { state.bgIdP2 = b.id; state.customBgP2 = null; } syncUI(); render(); };
+    bgWrap.appendChild(btn);
+  });
+}
+
+document.getElementById('tabP1').onclick = () => { state.format = 'p1'; syncUI(); render(); };
+document.getElementById('tabP2').onclick = () => { state.format = 'p2'; syncUI(); render(); };
+document.getElementById('btnBgUpload').onclick = () => document.getElementById('bgUpload').click();
+document.getElementById('bgUpload').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const u = URL.createObjectURL(f);
+  if (state.format === 'p1') state.customBgP1 = u; else state.customBgP2 = u;
+  e.target.value = ''; syncUI(); render();
 };
+document.getElementById('btnBgClear').onclick = () => { if (state.format === 'p1') state.customBgP1 = null; else state.customBgP2 = null; syncUI(); render(); };
+document.getElementById('chkShowPhoto').onchange = e => { state.showPhoto = e.target.checked; syncUI(); render(); };
+document.getElementById('btnPhotoUpload').onclick = () => document.getElementById('photoUpload').click();
+document.getElementById('photoUpload').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  state.senderPhotoUrl = URL.createObjectURL(f); state.showPhoto = true;
+  document.getElementById('chkShowPhoto').checked = true;
+  document.getElementById('avatarPrev').innerHTML = '';
+  const im = document.createElement('img'); im.src = state.senderPhotoUrl; im.alt = 'Sender';
+  document.getElementById('avatarPrev').appendChild(im);
+  e.target.value = ''; syncUI(); render();
+};
+document.getElementById('btnPhotoClear').onclick = () => {
+  state.senderPhotoUrl = null; document.getElementById('avatarPrev').textContent = 'Σ'; syncUI(); render();
+};
+['senderName','senderRole','brandName','brandKicker','brandTagline','fromLine'].forEach(id => {
+  document.getElementById(id).oninput = e => { state[id] = e.target.value; render(); };
+});
+document.getElementById('hiLead').oninput = e => { state.useCustomHi = true; state.hiLead = e.target.value; syncUI(); render(); };
+document.getElementById('hiHighlight').oninput = e => { state.useCustomHi = true; state.hiHighlight = e.target.value; syncUI(); render(); };
+document.getElementById('enQuote').oninput = e => { state.useCustomEn = true; state.enQuote = e.target.value; syncUI(); render(); };
+document.getElementById('chkShowDate').onchange = e => { state.showDate = e.target.checked; render(); };
+document.getElementById('chkCupLogo').onchange = e => { state.showCupLogo = e.target.checked; render(); };
+document.getElementById('btnPrev').onclick = () => { if (state.format === 'p1') { state.hiIdx = (state.hiIdx - 1 + HINDI_WISHES.length) % HINDI_WISHES.length; state.useCustomHi = false; } else { state.enIdx = (state.enIdx - 1 + ENGLISH_WISHES.length) % ENGLISH_WISHES.length; state.useCustomEn = false; } syncUI(); render(); };
+document.getElementById('btnNext').onclick = () => { if (state.format === 'p1') { state.hiIdx = (state.hiIdx + 1) % HINDI_WISHES.length; state.useCustomHi = false; } else { state.enIdx = (state.enIdx + 1) % ENGLISH_WISHES.length; state.useCustomEn = false; } syncUI(); render(); };
+document.getElementById('btnToday').onclick = () => { dateInfo = getIstDateInfo(); if (state.format === 'p1') { state.hiIdx = dateInfo.hiIdx; state.useCustomHi = false; } else { state.enIdx = dateInfo.enIdx; state.useCustomEn = false; } syncUI(); render(); };
 
-shareBtn.onclick = async () => {
-  dlBtn.disabled = shareBtn.disabled = true;
-  statusEl.textContent = 'WhatsApp share के लिए image तैयार हो रही है...';
-  const msg = getShareMessage();
+async function doDownload() {
+  const blob = cachedBlob || await new Promise(r => canvas.toBlob(r, 'image/png', 1));
+  if (!blob) return;
+  downloadBlob(blob, `GM-SIGMA-SIX-${state.format}-${dateInfo.dayIndex}.png`);
+  setStatus('HD image download ho gayi.', 'ok');
+}
+document.getElementById('btnDownload').onclick = doDownload;
+document.getElementById('btnDownloadTop').onclick = doDownload;
+document.getElementById('btnShare').onclick = async () => {
+  const msg = getCaption();
   try {
-    const blob = await renderPosterBlob();
-    const ext = blob.type === 'image/jpeg' ? 'jpg' : 'png';
-    const file = new File([blob], `GM-SIGMA-SIX-${activeTab}-${day}.${ext}`, { type: blob.type });
-
+    const blob = cachedBlob || await new Promise(r => canvas.toBlob(r, 'image/png', 1));
+    const file = new File([blob], `GM-SIGMA-SIX-${state.format}-${dateInfo.dayIndex}.png`, { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({
-        files: [file],
-        title: 'Good Morning • SIGMA SIX',
-        text: msg
-      });
-      statusEl.textContent = 'Share sheet खुल गई है।';
+      await navigator.share({ files: [file], title: 'Good Morning • SIGMA SIX', text: msg });
+      setStatus('Share sheet khul gayi.', 'ok');
     } else {
-      triggerDownload(blob, `GM-SIGMA-SIX-${activeTab}-${day}.${ext}`);
-      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-      statusEl.textContent = 'Image download हो गई; WhatsApp में attach करके भेजें।';
+      downloadBlob(blob, file.name);
+      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+      setStatus('Image download ho gayi; WhatsApp mein attach karke bhejein.', 'ok');
     }
-  } catch (e) {
-    if (e && e.name !== 'AbortError') {
-      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-      statusEl.textContent = 'Text WhatsApp में खुल गया; image के लिए Download दबाएं।';
-    } else {
-      statusEl.textContent = 'Share cancel किया गया।';
+  } catch (err) {
+    if (err && err.name !== 'AbortError') {
+      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
     }
-  } finally {
-    dlBtn.disabled = shareBtn.disabled = false;
   }
 };
+document.getElementById('btnCopy').onclick = async () => {
+  try { await navigator.clipboard.writeText(getCaption()); setStatus('Caption copy ho gaya.', 'ok'); }
+  catch { setStatus('Caption copy nahi ho paya.', 'err'); }
+};
+
+syncUI();
+render();
 </script>
 </body>
 </html>
