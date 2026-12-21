@@ -16,8 +16,6 @@
       --muted: #686071;
       --brand: #4a148c;
       --brand-hover: #380d6c;
-      --gold: #c9972e;
-      --ok: #157347;
       --radius: 14px;
     }
     * { box-sizing: border-box; }
@@ -65,7 +63,7 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    button, .btn {
+    button {
       appearance: none;
       border: 1px solid var(--border);
       background: #fff;
@@ -464,8 +462,7 @@
 
     function persistConfig() {
       try {
-        const toSave = { ...config, customBgP1: null, customBgP2: null, senderPhotoUrl: null };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...config, customBgP1: null, customBgP2: null, senderPhotoUrl: null }));
       } catch {}
     }
 
@@ -571,7 +568,6 @@
       }
       lines.push(current);
 
-      // Prevent orphan trailing short word (e.g. "हैं," or "है।") on a single line
       if (lines.length >= 2) {
         const lastWords = lines[lines.length - 1].split(/\s+/);
         const prevWords = lines[lines.length - 2].split(/\s+/);
@@ -586,6 +582,86 @@
         }
       }
       return lines;
+    }
+
+    function wrapBalancedLines(ctx, text, maxWidth) {
+      const clean = text.trim();
+      if (!clean) return [];
+      if (ctx.measureText(clean).width <= maxWidth) return [clean];
+
+      const words = clean.split(/\s+/);
+      if (words.length >= 2) {
+        let bestSplit = -1;
+        let bestDiff = Infinity;
+        for (let i = 1; i < words.length; i++) {
+          const left = words.slice(0, i).join(' ');
+          const right = words.slice(i).join(' ');
+          const leftW = ctx.measureText(left).width;
+          const rightW = ctx.measureText(right).width;
+          if (leftW <= maxWidth && rightW <= maxWidth) {
+            const diff = Math.abs(leftW - rightW);
+            if (diff < bestDiff) {
+              bestDiff = diff;
+              bestSplit = i;
+            }
+          }
+        }
+        if (bestSplit > 0) {
+          return [words.slice(0, bestSplit).join(' '), words.slice(bestSplit).join(' ')];
+        }
+      }
+      return wrapTextLines(ctx, clean, maxWidth);
+    }
+
+    function fitPortraitQuoteLayout(ctx, lead, highlight, maxInnerW, maxInnerH) {
+      const build = (leadSize) => {
+        const hiSize = leadSize + 2;
+        const lineH = Math.round(hiSize * 1.42);
+        ctx.font = `700 ${leadSize}px "Noto Sans Devanagari", sans-serif`;
+        const leadLines = wrapBalancedLines(ctx, lead, maxInnerW);
+        ctx.font = `800 ${hiSize}px "Noto Sans Devanagari", sans-serif`;
+        const hiLines = wrapBalancedLines(ctx, highlight, maxInnerW);
+
+        let measuredMax = 0;
+        ctx.font = `700 ${leadSize}px "Noto Sans Devanagari", sans-serif`;
+        leadLines.forEach((l) => { measuredMax = Math.max(measuredMax, ctx.measureText(l).width); });
+        ctx.font = `800 ${hiSize}px "Noto Sans Devanagari", sans-serif`;
+        hiLines.forEach((l) => { measuredMax = Math.max(measuredMax, ctx.measureText(l).width); });
+
+        return {
+          leadFontSize: leadSize,
+          hiFontSize: hiSize,
+          lineH,
+          leadLines,
+          hiLines,
+          measuredMax,
+          totalLines: leadLines.length + hiLines.length,
+        };
+      };
+
+      // Pass 1: prefer clean 1-line lead + 1-line highlight when readable
+      for (let leadSize = 40; leadSize >= 32; leadSize -= 2) {
+        const candidate = build(leadSize);
+        if (
+          candidate.totalLines * candidate.lineH <= maxInnerH &&
+          candidate.measuredMax <= maxInnerW &&
+          candidate.leadLines.length <= 1 &&
+          candidate.hiLines.length <= 1
+        ) {
+          return candidate;
+        }
+      }
+
+      // Pass 2: allow balanced multi-line wrapping & shrink smoothly for very long quotes
+      let fallback = build(22);
+      for (let leadSize = 38; leadSize >= 22; leadSize -= 2) {
+        const candidate = build(leadSize);
+        if (candidate.totalLines * candidate.lineH <= maxInnerH && candidate.measuredMax <= maxInnerW) {
+          return candidate;
+        }
+        fallback = candidate;
+      }
+      return fallback;
     }
 
     function drawCalendarIcon(ctx, x, y, size, color) {
@@ -933,59 +1009,64 @@
         ctx.restore();
       }
 
-      // Balanced quote card with anti-orphan wrapping & equal vertical padding
+      // Horizontally centered, auto-fitted quote card (scales cleanly for short & long text)
       const wish = getActiveHindiWish();
-      const maxCardW = isLotusMood ? W - 180 : 710;
-      const padX = 36;
-      const padY = 28;
-      const leadFontSize = 35;
-      const hiFontSize = 37;
-      const lineH = 54;
+      if (wish.lead || wish.highlight) {
+        const maxCardW = 880;
+        const maxCardH = 264;
+        const padX = 44;
+        const padY = 26;
 
-      ctx.save();
-      ctx.font = `700 ${leadFontSize}px "Noto Sans Devanagari", sans-serif`;
-      const leadLines = wrapTextLines(ctx, wish.lead, maxCardW - padX * 2);
-      ctx.font = `800 ${hiFontSize}px "Noto Sans Devanagari", sans-serif`;
-      const hiLines = wrapTextLines(ctx, wish.highlight, maxCardW - padX * 2);
+        ctx.save();
+        const layout = fitPortraitQuoteLayout(
+          ctx,
+          wish.lead,
+          wish.highlight,
+          maxCardW - padX * 2,
+          maxCardH - padY * 2
+        );
+        const { leadFontSize, hiFontSize, lineH, leadLines, hiLines, measuredMax, totalLines } = layout;
 
-      let measuredMax = 0;
-      ctx.font = `700 ${leadFontSize}px "Noto Sans Devanagari", sans-serif`;
-      leadLines.forEach((l) => { measuredMax = Math.max(measuredMax, ctx.measureText(l).width); });
-      ctx.font = `800 ${hiFontSize}px "Noto Sans Devanagari", sans-serif`;
-      hiLines.forEach((l) => { measuredMax = Math.max(measuredMax, ctx.measureText(l).width); });
+        const blockW = Math.min(maxCardW, Math.max(380, Math.ceil(measuredMax) + padX * 2));
+        const textStackH = totalLines > 0 ? (totalLines - 1) * lineH + hiFontSize * 1.15 : 0;
+        const blockH = Math.ceil(padY * 2 + textStackH);
+        const boxCenterY = isLotusMood ? H * 0.61 : H * 0.575;
+        const blockX = (W - blockW) / 2;
+        const blockY = Math.round(boxCenterY - blockH / 2);
 
-      const blockW = Math.min(maxCardW, Math.max(420, Math.ceil(measuredMax) + padX * 2));
-      const totalLines = leadLines.length + hiLines.length;
-      const textStackH = totalLines > 0 ? (totalLines - 1) * lineH + hiFontSize * 1.15 : 0;
-      const blockH = Math.ceil(padY * 2 + textStackH);
-      const blockX = isLotusMood ? (W - blockW) / 2 : W - 56 - blockW;
-      const blockY = isLotusMood ? H * 0.56 : H * 0.505;
+        roundRectPath(ctx, blockX, blockY, blockW, blockH, 24);
+        ctx.fillStyle = 'rgba(14, 10, 32, 0.56)';
+        ctx.fill();
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = 'rgba(246, 214, 134, 0.48)';
+        ctx.stroke();
 
-      roundRectPath(ctx, blockX, blockY, blockW, blockH, 24);
-      ctx.fillStyle = 'rgba(14, 10, 32, 0.50)';
-      ctx.fill();
-      ctx.lineWidth = 1.5;
-      ctx.strokeStyle = 'rgba(246, 214, 134, 0.42)';
-      ctx.stroke();
+        const textCenterX = W / 2;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
+        ctx.shadowBlur = 12;
+        ctx.shadowOffsetY = 2;
 
-      const textCenterX = blockX + blockW / 2;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
+        let cursorY = blockY + blockH / 2 - ((totalLines - 1) * lineH) / 2 + 2;
 
-      let cursorY = blockY + padY + lineH / 2 - 4;
-      ctx.font = `700 ${leadFontSize}px "Noto Sans Devanagari", sans-serif`;
-      ctx.fillStyle = '#ffffff';
-      ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
-      ctx.shadowBlur = 12;
-      ctx.shadowOffsetY = 2;
-      leadLines.forEach((line) => { ctx.fillText(line, textCenterX, cursorY); cursorY += lineH; });
+        ctx.font = `700 ${leadFontSize}px "Noto Sans Devanagari", sans-serif`;
+        ctx.fillStyle = '#ffffff';
+        leadLines.forEach((line) => {
+          ctx.fillText(line, textCenterX, cursorY, blockW - padX * 2);
+          cursorY += lineH;
+        });
 
-      ctx.font = `800 ${hiFontSize}px "Noto Sans Devanagari", sans-serif`;
-      ctx.fillStyle = '#ffe25c';
-      hiLines.forEach((line) => { ctx.fillText(line, textCenterX, cursorY); cursorY += lineH; });
-      ctx.restore();
+        ctx.font = `800 ${hiFontSize}px "Noto Sans Devanagari", sans-serif`;
+        ctx.fillStyle = '#ffe25c';
+        hiLines.forEach((line) => {
+          ctx.fillText(line, textCenterX, cursorY, blockW - padX * 2);
+          cursorY += lineH;
+        });
+        ctx.restore();
+      }
 
-      // Balanced Double-Gold Luxury Footer (extra clearance below saucer)
+      // Balanced Double-Gold Luxury Footer
       const footW = W - 88;
       const footH = 148;
       const footX = (W - footW) / 2;
@@ -1100,7 +1181,6 @@
       ctx.stroke();
       ctx.restore();
 
-      // Top-left glass brand badge
       ctx.save();
       const pillX = 48, pillY = 44, pillH = 88;
       ctx.font = '800 30px "Poppins", sans-serif';
@@ -1136,7 +1216,6 @@
       ctx.fillText(config.landscapeTagline, iconX + iconBox + 16, pillY + 61, pillW - 110);
       ctx.restore();
 
-      // Center heading
       const centerX = W * 0.5;
       ctx.save();
       ctx.textAlign = 'center';
@@ -1169,7 +1248,6 @@
       drawSmileIcon(ctx, centerX + friendW / 2 + 12, 377, 22, '#0b2156');
       ctx.restore();
 
-      // Top-right quote card
       const rawQuote = getActiveEnglishQuote().replace(/^[“"]+|[”"]+$/g, '');
       const quoteText = `“${rawQuote}”`;
       ctx.save();
@@ -1192,7 +1270,6 @@
       qLines.forEach((line) => { ctx.fillText(line, qRightX - 20, qY); qY += 44; });
       ctx.restore();
 
-      // Wooden plaque
       const signLines = [config.signLine1, config.signLine2, config.signLine3].filter((s) => s.trim());
       if (signLines.length > 0) {
         ctx.save();
@@ -1227,7 +1304,6 @@
         ctx.restore();
       }
 
-      // Frosted emerald-navy footer ribbon
       const barX = 44, barW = W - 88, barH = 104, barY = H - barH - 34;
       ctx.save();
       roundRectPath(ctx, barX, barY, barW, barH, 24);
@@ -1390,7 +1466,6 @@
       document.getElementById('inpBrandTagline').value = config.brandTagline;
       document.getElementById('inpGreetingSubHi').value = config.greetingSubHi;
 
-      // Preset buttons
       const presetWrap = document.getElementById('presetButtons');
       presetWrap.innerHTML = '';
       BACKGROUND_PRESETS.filter((p) => p.format === config.format).forEach((p) => {
@@ -1406,7 +1481,6 @@
         presetWrap.appendChild(btn);
       });
 
-      // Quotes library
       const listWrap = document.getElementById('quoteList');
       listWrap.innerHTML = '';
       document.getElementById('libraryTitle').textContent = isP1 ? 'Hindi Wishes Library (15)' : 'English Quotes Library (15)';
@@ -1440,7 +1514,6 @@
       }
     }
 
-    // Event wiring
     document.getElementById('fmtP1').onclick = () => { config.format = 'p1'; syncUI(); render(); };
     document.getElementById('fmtP2').onclick = () => { config.format = 'p2'; syncUI(); render(); };
 
