@@ -639,7 +639,6 @@
         };
       };
 
-      // Pass 1: prefer clean 1-line lead + 1-line highlight when readable
       for (let leadSize = 40; leadSize >= 32; leadSize -= 2) {
         const candidate = build(leadSize);
         if (
@@ -652,7 +651,6 @@
         }
       }
 
-      // Pass 2: allow balanced multi-line wrapping & shrink smoothly for very long quotes
       let fallback = build(22);
       for (let leadSize = 38; leadSize >= 22; leadSize -= 2) {
         const candidate = build(leadSize);
@@ -844,7 +842,6 @@
       ctx.fillStyle = bottomScrim;
       ctx.fillRect(0, H * 0.8, W, H * 0.2);
 
-      // Compact porcelain mug logo safely clear of rim & yellow flower petals
       if (hasCup && config.showCupLogo) {
         const cx = W * cupPos.x;
         const cy = H * cupPos.y;
@@ -916,7 +913,6 @@
         ctx.restore();
       }
 
-      // Outer antique-gold frame
       ctx.save();
       ctx.strokeStyle = 'rgba(246, 214, 134, 0.68)';
       ctx.lineWidth = 3.5;
@@ -924,7 +920,6 @@
       ctx.stroke();
       ctx.restore();
 
-      // Date pill
       if (config.showDate) {
         ctx.save();
         ctx.font = '600 26px "Noto Sans Devanagari", "Poppins", sans-serif';
@@ -953,7 +948,6 @@
         ctx.restore();
       }
 
-      // Header
       const headY = config.showDate ? 228 : 196;
       ctx.save();
       ctx.textAlign = 'center';
@@ -1009,7 +1003,6 @@
         ctx.restore();
       }
 
-      // Horizontally centered, auto-fitted quote card (scales cleanly for short & long text)
       const wish = getActiveHindiWish();
       if (wish.lead || wish.highlight) {
         const maxCardW = 880;
@@ -1066,7 +1059,6 @@
         ctx.restore();
       }
 
-      // Balanced Double-Gold Luxury Footer
       const footW = W - 88;
       const footH = 148;
       const footX = (W - footW) / 2;
@@ -1636,16 +1628,30 @@
       }
     };
 
+    // Photo-only WhatsApp Share (no separate caption or text)
     document.getElementById('btnShareWa').onclick = async () => {
-      const text = buildShareMessage();
+      const canvas = document.getElementById('posterCanvas');
       const filename = `GM-${config.brandName.replace(/\s+/g, '-')}-${config.format}-${dateInfo.dayIndex}.png`;
-      if (lastBlob && navigator.canShare) {
-        const file = new File([lastBlob], filename, { type: 'image/png' });
-        if (navigator.canShare({ files: [file] })) {
-          try { await navigator.share({ files: [file], text }); return; } catch {}
+      let blob = lastBlob;
+      try {
+        if (!blob) {
+          blob = await new Promise((resolve, reject) => {
+            canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Export failed'))), 'image/png', 1);
+          });
+          lastBlob = blob;
         }
+        const file = new File([blob], filename, { type: blob.type });
+        if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file] });
+          showToast('Opened share sheet with photo only');
+          return;
+        }
+        triggerDownload(blob, filename);
+        showToast('Photo downloaded — attach it in WhatsApp');
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        showToast('Could not share photo — use Download HD');
       }
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     };
 
     syncUI();
